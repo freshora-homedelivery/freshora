@@ -25,7 +25,7 @@ jobs:
             app_id: com.freshora.app
             app_name: Freshora
             page: index.html
-            color: "#16a34a"
+            color: "#ffffff"
           - key: admin
             app_id: com.freshora.admin
             app_name: Freshora Admin
@@ -107,11 +107,37 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/app"
           mkdir -p assets
-          if [ -f "$GITHUB_WORKSPACE/android/$KEY/assets/icon.png" ]; then
-            cp "$GITHUB_WORKSPACE/android/$KEY/assets/icon.png" assets/icon.png
-            cp "$GITHUB_WORKSPACE/android/$KEY/assets/splash.png" assets/splash.png
-            npx capacitor-assets generate --android --iconBackgroundColor "$COLOR" --iconBackgroundColorDark "$COLOR" --splashBackgroundColor "$COLOR" --splashBackgroundColorDark "$COLOR" || echo "Icon generation failed, using default icon"
-          else echo "No custom icon uploaded, using default icon"; fi
+          W="$GITHUB_WORKSPACE"
+          echo "Files in your repo main folder:"; ls "$W"
+          I=""; S=""
+          for f in "$W/$KEY-icon.png" "$W/android/$KEY/assets/icon.png"; do [ -f "$f" ] && I="$f" && break; done
+          for f in "$W/$KEY-splash.png" "$W/android/$KEY/assets/splash.png"; do [ -f "$f" ] && S="$f" && break; done
+          echo "Icon file: ${I:-NOT FOUND}   Splash file: ${S:-NOT FOUND}"
+          if [ -n "$I" ] && [ -n "$S" ]; then
+            cp "$I" assets/icon.png
+            cp "$S" assets/splash.png
+            npx capacitor-assets generate --android --iconBackgroundColor "$COLOR" --iconBackgroundColorDark "$COLOR" --splashBackgroundColor "$COLOR" --splashBackgroundColorDark "$COLOR" || echo "capacitor-assets failed, will still apply the icon directly"
+          fi
+          if [ -n "$I" ]; then
+            pip install pillow >/dev/null 2>&1 || pip install --break-system-packages pillow >/dev/null 2>&1 || true
+            python3 - "$I" <<'PY'
+          import sys,os,glob
+          from PIL import Image
+          src=Image.open(sys.argv[1]).convert("RGBA")
+          res="android/app/src/main/res"
+          sizes={"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
+          for d,px in sizes.items():
+              os.makedirs("%s/mipmap-%s"%(res,d),exist_ok=True)
+              im=src.resize((px,px),Image.LANCZOS)
+              for n in ("ic_launcher.png","ic_launcher_round.png","ic_launcher_foreground.png"):
+                  im.save("%s/mipmap-%s/%s"%(res,d,n))
+          for x in glob.glob(res+"/mipmap-anydpi*/ic_launcher*.xml"):
+              os.remove(x); print("removed",x)
+          print("Custom icon applied to",len(sizes),"sizes")
+          PY
+          else
+            echo "::warning::No icon found for $KEY. Upload $KEY-icon.png and $KEY-splash.png to the main folder of the repo."
+          fi
           npx cap sync android
 
       - name: Build the APK
