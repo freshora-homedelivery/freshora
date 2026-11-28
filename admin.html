@@ -699,6 +699,7 @@ function photos(r,i){return '<div class="vph">'+r.imgs.map(function(p,k){return 
 function draw(){mode();var b=box();if(!b)return;if(!VR.length){b.innerHTML="";return}syncMain();
  var CH=["250 g","500 g","1 kg","Small","Medium","Large","Red","Blue","Black","White"];
  b.innerHTML='<div class="card" id="simcard" style="margin:12px 0;border:2px solid #b9a6f5;background:#faf7ff"><b style="font-size:16px">🧩 Options ('+VR.length+')</b><p class="mu" style="margin:6px 0">Each option is one choice customers can open, with its own photos, price and stock.</p><div class="mu" style="margin:8px 0 4px;font-weight:700">Quick add a name:</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">'+CH.map(function(c){return'<button class="b2" type="button" data-vr="chip" data-t="'+X(c)+'" style="padding:6px 12px;border-radius:20px">+ '+X(c)+'</button>'}).join("")+'</div>'+VR.map(function(r,i){return'<div style="background:#fff;border:1px solid #e3dcf7;border-radius:14px;padding:10px;margin:8px 0"><div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="width:26px;height:26px;border-radius:50%;background:#7c5ce6;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none">'+(i+1)+'</span><input data-vf="label" data-vi="'+i+'" value="'+X(r.label)+'" placeholder="Option name, e.g. Pack of 4 (90g)" style="flex:1;margin:0"><button class="b2" type="button" style="color:var(--r);flex:none" data-vr="del" data-i="'+i+'" aria-label="Remove option">🗑</button></div><div class="two"><div><label>Price ₹</label><input type="number" inputmode="decimal" data-vf="price" data-vi="'+i+'" value="'+X(r.price)+'"></div><div><label>MRP ₹ (cut price, optional)</label><input type="number" inputmode="decimal" data-vf="mrp" data-vi="'+i+'" value="'+X(r.mrp)+'"></div></div>'+(r.label2?'<label>Extra detail</label><input data-vf="label2" data-vi="'+i+'" value="'+X(r.label2)+'">':'')+'<label style="margin-top:8px">Photos of this option (first = main)</label>'+photos(r,i)+'<label style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" data-vf="stock" data-vi="'+i+'" '+(r.stock?"checked":"")+' style="width:20px;height:20px"> In stock</label></div>'}).join("")+'<button class="b2" data-vr="add" type="button" style="width:100%">➕ Add another option (copies last price)</button>'+(typeof wbToggle==="function"?wbToggle():"")+'</div>'}
+window.__vr={get:function(){return{VR:VR,GID:GID,VT:VT,ORIG:ORIG}},set:function(x){VR=x.VR||[];GID=x.GID||"";VT=x.VT||{a:"",b:""};ORIG=x.ORIG||[];draw()}};
 var _pf=prodForm;prodForm=function(p){_pf(p);p=p||{};var h=document.querySelector("#sheet h3");if(h)h.insertAdjacentHTML("afterend",'<div id="vmode"></div>');
  var pn=g("pn");if(pn)pn.insertAdjacentHTML("afterend",'<div id="vbox"></div>');
  [g("pp")&&g("pp").parentElement,g("pmr"),document.querySelector("label[for=pmr]"),g("pk")&&g("pk").closest("label")].forEach(function(e){if(e)e.classList.add("vh")});
@@ -846,6 +847,34 @@ window.brBind=function(){logo="";var f=document.getElementById("brf"),m=document
   var l=B().slice();if(l.some(function(b){return b.name.toLowerCase()===n.toLowerCase()})){m.textContent="This brand is already added.";return}l.push({name:n,logo:logo});m.textContent="Saving…";
   save(l).then(function(){toast("Brand added ✓");window.__brdirty=true;lst()}).catch(function(){m.textContent="Could not save."})};
  [].forEach.call(document.querySelectorAll("[data-brdel]"),function(b){b.onclick=function(){var i=+b.getAttribute("data-brdel"),l=B().slice();if(!confirm("Remove "+l[i].name+"? Products keep their brand name."))return;l.splice(i,1);save(l).then(function(){toast("Removed");window.__brdirty=true;lst()})}})};
+})();
+</script>
+<script>
+/* Keep unfinished product + last tab when the phone restarts the app (e.g. after picking a photo) */
+(function(){
+var K="draft_v1",seen=false;
+function idb(cb){try{var r=indexedDB.open("fradmin",1);r.onupgradeneeded=function(){r.result.createObjectStore("k")};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function put(v){idb(function(d){if(!d)return;try{var t=d.transaction("k","readwrite").objectStore("k");v?t.put(v,K):t.delete(K)}catch(e){}})}
+function get(cb){idb(function(d){if(!d)return cb(null);try{var q=d.transaction("k").objectStore("k").get(K);q.onsuccess=function(){cb(q.result)};q.onerror=function(){cb(null)}}catch(e){cb(null)}})}
+function open_(){var m=document.getElementById("md");return m&&!m.hidden&&document.getElementById("pn")}
+function snap(){if(!open_())return;seen=true;var f={};[].forEach.call(document.querySelectorAll("#sheet input[id],#sheet select[id],#sheet textarea[id]"),function(e){if(e.type==="file")return;f[e.id]=(e.type==="checkbox"||e.type==="radio")?e.checked:e.value});
+ var v=window.__vr?__vr.get():null;put({t:Date.now(),f:f,imgs:(typeof pimgs!=="undefined"?pimgs:[]),eid:(typeof editId!=="undefined"?editId:null),vr:v})}
+var tm;function soon(){clearTimeout(tm);tm=setTimeout(snap,400)}
+["input","change","click"].forEach(function(n){document.addEventListener(n,soon,true)});
+setInterval(snap,2000);
+document.addEventListener("visibilitychange",function(){if(document.hidden)snap()});window.addEventListener("pagehide",snap);
+var _c=close;close=function(){if(open_())put(null);_c.apply(this,arguments)};
+/* remember last tab */
+var _s=sel;sel=function(){try{localStorage.setItem("adtab",tab)}catch(e){}_s.apply(this,arguments)};
+function restore(){
+ try{var st=localStorage.getItem("adtab");if(st&&st!==tab&&document.querySelector('.tb button[data-t="'+st+'"]')){tab=st;sel()}}catch(e){}
+ get(function(d){if(!d||Date.now()-d.t>2*3600*1000)return;
+  try{var p=d.eid?Object.assign({},find(items,d.eid)||{id:d.eid}):{};prodForm(p);editId=d.eid||null;
+  setTimeout(function(){Object.keys(d.f).forEach(function(id){var e=document.getElementById(id);if(!e)return;if(e.type==="checkbox"||e.type==="radio")e.checked=!!d.f[id];else e.value=d.f[id]});
+   if(d.imgs&&d.imgs.length){pimgs=d.imgs;if(typeof pgRender==="function")pgRender()}
+   if(d.vr&&d.vr.VR&&d.vr.VR.length&&window.__vr)__vr.set(d.vr);
+   toast("Restored your unfinished product ✓")},60)}catch(e){}})}
+var n=0,w=setInterval(function(){n++;var a=document.getElementById("app");if((a&&!a.hidden&&typeof items!=="undefined"&&items.length)||n>50){clearInterval(w);restore()}},300);
 })();
 </script>
 </body></html>
