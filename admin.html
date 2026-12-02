@@ -51,7 +51,7 @@ em{font-style:normal;font-size:12px;font-weight:700;display:block}.up{color:#16a
 <div class="lg" id="login"><h1>Freshora</h1><p class="mu">Admin panel. Sign in to manage your store.</p>
 <label for="em">Email</label><input id="em" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
 <div class="msg" id="lm"></div><button class="b big" id="lb">Sign in</button></div>
-<div id="app" hidden><aside class="sd"><div class="brand"><i>🥬</i>Freshora</div><nav class="tb"><button data-t="dash" class="on"><span>📊</span>Dashboard</button><button data-t="orders"><span>📦</span>Orders</button><button data-t="prods"><span>🛍️</span>Products</button><button data-t="delivery"><span>🛵</span>Delivery</button><button data-t="wallet"><span>💰</span>Wallet</button><button data-t="ads"><span>📢</span>Ads</button><button data-t="reviews"><span>⭐</span>Reviews</button><button data-t="assist"><span>🤖</span>Assistant</button><button data-t="bulk"><span>⬆️</span>Bulk upload</button><button data-t="brands"><span>🏷️</span>Brands</button><button data-t="api"><span>🔑</span>API</button><button data-t="cust"><span>👥</span>Customers</button><button data-t="cps"><span>🏷️</span>Coupons</button><button data-t="posters"><span>🖼️</span>Posters</button><button data-t="design"><span>🎨</span>Design</button><button data-t="set"><span>⚙️</span>Settings</button></nav><div class="sdf">Freshora Admin</div></aside>
+<div id="app" hidden><aside class="sd"><div class="brand"><i>🥬</i>Freshora</div><nav class="tb"><button data-t="dash" class="on"><span>📊</span>Dashboard</button><button data-t="orders"><span>📦</span>Orders</button><button data-t="prods"><span>🛍️</span>Products</button><button data-t="delivery"><span>🛵</span>Delivery</button><button data-t="wallet"><span>💰</span>Wallet</button><button data-t="ads"><span>📢</span>Ads</button><button data-t="reviews"><span>⭐</span>Reviews</button><button data-t="assist"><span>🤖</span>Assistant</button><button data-t="bulk"><span>⬆️</span>Bulk upload</button><button data-t="brands"><span>🏷️</span>Brands</button><button data-t="fixcat"><span>🧹</span>Fix categories</button><button data-t="api"><span>🔑</span>API</button><button data-t="cust"><span>👥</span>Customers</button><button data-t="cps"><span>🏷️</span>Coupons</button><button data-t="posters"><span>🖼️</span>Posters</button><button data-t="design"><span>🎨</span>Design</button><button data-t="set"><span>⚙️</span>Settings</button></nav><div class="sdf">Freshora Admin</div></aside>
 <div class="mn"><header class="top"><h1 id="pt">Dashboard</h1><button class="so" id="so2" data-act="qopen">Store</button><button class="ib" data-act="go" data-v="orders" aria-label="New orders">🔔<i id="nb" hidden>0</i></button><button class="b2" id="out">Sign out</button></header><main id="main"></main></div></div>
 <div class="md" id="md" hidden data-act="close"><div class="sheet" id="sheet"></div></div><div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -137,6 +137,7 @@ function lst(){chrome();var L=$("lst");if(!L)return;
  if(tab==="assist"){if(!$("astw")){L.innerHTML=astTab();astBind()}return}
  if(tab==="bulk"){if(!$("blkw"))L.innerHTML=bulkTab();return}
  if(tab==="api"){if(!$("apiw")){L.innerHTML=apiTab();apiBind()}return}
+ if(tab==="fixcat"){if(!$("fxw")||window.__fxdirty){window.__fxdirty=false;L.innerHTML=window.fxTab();window.fxBind()}return}
  if(tab==="brands"){if(!$("brw")||window.__brdirty!==false){L.innerHTML=window.brTab();window.brBind()}return}
  if(tab==="dash")L.innerHTML=dash();
  if(tab==="delivery")L.innerHTML=dlv();
@@ -417,7 +418,7 @@ function run(){var k=key();if(!k){say("Paste your free Gemini API key first.");r
  say("Reading with AI\u2026 this can take 10 to 30 seconds.",true);document.getElementById("aiout").innerHTML="";
  parts().then(function(ps){ps.push({text:RULES+"\nExisting categories: "+JSON.stringify(catNames())+"\nOwner's typed instructions: "+(txt||"(none, read the attached file)")});return gen(k,ps)}).then(function(o){
   pend=o.filter(function(p){return p&&p.name}).slice(0,150).map(function(p){var pr=(p.price===null||p.price===""||p.price===undefined)?"":Number(p.price);
-   return{inc:pr!==""&&pr>=0,name:String(p.name).trim(),price:isNaN(pr)?"":pr,mrp:Number(p.mrp)||0,unit:UN.indexOf(p.unit)>-1?p.unit:"kg",category:String(p.category||"Others").trim(),emoji:String(p.emoji||"").trim(),desc:String(p.desc||"").trim(),hl:Array.isArray(p.hl)?p.hl.map(String).slice(0,5):[]}});
+   return{inc:pr!==""&&pr>=0,name:String(p.name).trim(),price:isNaN(pr)?"":pr,mrp:Number(p.mrp)||0,unit:UN.indexOf(p.unit)>-1?p.unit:"kg",category:String(p.category||(window.fxAuto&&window.fxAuto(p.name,"fresh"))||"Others").trim(),emoji:String(p.emoji||"").trim(),desc:String(p.desc||"").trim(),hl:Array.isArray(p.hl)?p.hl.map(String).slice(0,5):[]}});
   if(!pend.length){say("AI found no products. Try a clearer photo or type them.");return}
   say("Found "+pend.length+" products. Check them, fix anything wrong, then tap Add.",true);draw()}).catch(function(e){say(e&&e.msg?e.msg:"Could not read this file. Try a clearer photo.")})}
 
@@ -875,6 +876,54 @@ function restore(){
    if(d.vr&&d.vr.VR&&d.vr.VR.length&&window.__vr)__vr.set(d.vr);
    toast("Restored your unfinished product ✓")},60)}catch(e){}})}
 var n=0,w=setInterval(function(){n++;var a=document.getElementById("app");if((a&&!a.hidden&&typeof items!=="undefined"&&items.length)||n>50){clearInterval(w);restore()}},300);
+})();
+</script>
+<script>
+/* Fix categories: suggests the right category for every product from its name; you approve, then apply */
+(function(){
+var RULES=[
+["Cold drinks",/\b(milkshake|shake|cola|coke|pepsi|sprite|fanta|thums up|limca|7 ?up|soda|juice|drink|energy|lassi|buttermilk|water|slice|maaza|frooti|appy)\b/],
+["Meat & Eggs",/\b(chicken|mutton|egg|eggs|fish|prawn|prawns|meat|crab|lamb|beef|pork)\b/],
+["Biscuits",/\b(biscuit|biscuits|cookie|cookies|rusk|cracker|crackers|marie|parle|oreo|bourbon|good day)\b/],
+["Snacks",/\b(chips|namkeen|kurkure|lays|lay's|popcorn|mixture|bhujia|snack|snacks|nachos|wafers|chocolate|chocolates|candy|cadbury|kitkat|pringles|dairy milk)\b/],
+["Dairy",/\b(milk|curd|butter|ghee|paneer|cheese|yogurt|yoghurt|dahi|khoa)\b/],
+["Cleaning",/\b(detergent|cleaner|harpic|surf|vim|dishwash|phenyl|tissue|toilet|floor|bleach|scrub|broom|mop|garbage|freshener|colin|lizol|ariel|tide|rin)\b/],
+["Care",/\b(shampoo|conditioner|face ?wash|toothpaste|toothbrush|soap|lotion|hair oil|deodorant|deo|perfume|razor|sanitary|pad|body wash|hand wash|talc|powder)\b/],
+["Fruits",/\b(apple|banana|mango|orange|grape|grapes|papaya|pomegranate|watermelon|guava|pineapple|kiwi|melon|pear|plum|cherry|strawberry|lemon|sapota|chikoo|fig|dates|coconut)\b/],
+["Vegetables",/\b(tomato|tomatoes|onion|potato|carrot|cabbage|beans|brinjal|chilli|chillies|ginger|garlic|coriander|spinach|cucumber|beetroot|gourd|capsicum|cauliflower|broccoli|pumpkin|drumstick|palak|methi|curry leaves|mint|radish|peas|corn|okra|ladies finger|lettuce|leaf|leafy)\b/],
+["Staples",/\b(rice|atta|dal|dhal|sugar|salt|flour|maida|rava|sooji|masala|spice|turmeric|tea|coffee|poha|oil|ghee|jaggery|besan|pulses|mustard|cumin|pepper|noodles|pasta|bread|oats|cereal|honey|jam|sauce|ketchup|pickle)\b/]
+];
+function chanOf(i){return i&&i.channel==="mall"?"mall":"fresh"}
+function pickCat(it,ch){var n=" "+String(it.name||"").toLowerCase().replace(/[^a-z0-9&' ]+/g," ")+" ";var cs=(typeof cats!=="undefined"?cats:[]).filter(function(c){return (c.channel==="mall"?"mall":"fresh")===ch});
+ var want=[["Cold drinks",/drink|beverage|juice|cold/i],["Meat & Eggs",/meat|egg|chicken|fish/i],["Biscuits",/biscuit|cookie/i],["Snacks",/snack|chips|namkeen/i],["Dairy",/dairy|milk/i],["Fruits",/fruit/i],["Vegetables",/veg/i],["Cleaning",/clean|household|home care/i],["Care",/care|beauty|personal/i],["Staples",/staple|grocery|grain|atta|rice/i]];
+ for(var r=0;r<RULES.length;r++){if(RULES[r][1].test(n)){var w=want.filter(function(x){return x[0]===RULES[r][0]})[0],c=cs.filter(function(c){return w[1].test(c.name)})[0];if(c)return {cat:c.name,why:RULES[r][0]}}}
+ return null}
+window.pickCat=pickCat;
+window.fxScan=function(){var out=[];(typeof items!=="undefined"?items:[]).forEach(function(i){var p=pickCat(i,chanOf(i));if(p&&p.cat!==i.category)out.push({id:i.id,name:i.name,from:i.category||"(none)",to:p.cat})});return out};
+window.fxTab=function(){var l=window.fxScan();window.__fxl=l;
+ return '<div id="fxw"><div class="card"><b style="font-size:17px">🧹 Fix categories</b><p class="mu" style="margin:6px 0">I read every product name and suggest the right category (for example Milkshake → Cold drinks, Tomato → Vegetables). Untick anything you disagree with, then tap Apply. Products already in the right category are not shown.</p>'+
+ (l.length?'<div style="display:flex;gap:8px;margin:10px 0"><button class="b2" id="fxall" type="button">Tick all</button><button class="b2" id="fxnone" type="button">Untick all</button></div>':'')+
+ '<div class="msg" id="fxm"></div></div><div class="card"><b>'+l.length+' product'+(l.length===1?'':'s')+' to move</b>'+
+ (l.length?l.map(function(r,ix){return '<label class="rw" style="padding:9px 0;border-top:1px solid var(--l);align-items:center;gap:10px;margin:0"><input type="checkbox" class="fxc" data-ix="'+ix+'" checked style="width:20px;height:20px;flex:none"><span style="flex:1;min-width:0"><b>'+esc(r.name)+'</b><br><span class="mu">'+esc(r.from)+' → <b style="color:#1b8a3a">'+esc(r.to)+'</b></span></span></label>'}).join("")+'<button class="b" id="fxgo" type="button" style="margin-top:12px;width:100%">Apply selected</button>':'<p class="mu">All products already look correct. 🎉</p>')+'</div></div>'};
+window.fxBind=function(){var m=document.getElementById("fxm"),all=function(v){document.querySelectorAll(".fxc").forEach(function(c){c.checked=v})};
+ var a=document.getElementById("fxall"),n=document.getElementById("fxnone"),g=document.getElementById("fxgo");if(a)a.onclick=function(){all(true)};if(n)n.onclick=function(){all(false)};
+ if(g)g.onclick=function(){var sel=[];document.querySelectorAll(".fxc").forEach(function(c){if(c.checked)sel.push(window.__fxl[+c.dataset.ix])});if(!sel.length){m.textContent="Nothing ticked.";return}
+  g.disabled=true;m.textContent="Saving "+sel.length+" product"+(sel.length===1?"":"s")+"…";var jobs=[],i=0;
+  while(i<sel.length){(function(part){var b=adb.batch();part.forEach(function(r){b.update(adb.doc("items/"+r.id),{category:r.to})});jobs.push(b.commit())})(sel.slice(i,i+400));i+=400}
+  Promise.all(jobs).then(function(){m.textContent="Done. "+sel.length+" product"+(sel.length===1?"":"s")+" moved.";window.__fxdirty=true;setTimeout(function(){try{lst()}catch(e){}},900)}).catch(function(e){g.disabled=false;m.textContent="Could not save: "+(e&&e.message||e)})}};
+})();
+</script>
+<script>
+/* Auto category: detects the category from the product name while adding a product or bulk uploading */
+(function(){
+window.fxAuto=function(name,ch){var p=window.pickCat({name:name},ch||"fresh");return p?p.cat:""};
+document.addEventListener("input",function(e){var t=e.target;if(!t)return;
+ if(t.id==="pc"){t.dataset.man=t.value?"1":"";var h=document.getElementById("pcauto");if(h)h.textContent="";return}
+ if(t.id!=="pn")return;var c=document.getElementById("pc");if(!c||(c.value&&c.dataset.auto!=="1"))return;
+ var chs=document.getElementById("pch"),ch=chs&&chs.value==="mall"?"mall":"fresh",cat=window.fxAuto(t.value,ch);
+ if(cat){c.value=cat;c.dataset.auto="1";c.dataset.man="";var h=document.getElementById("pcauto");if(!h){h=document.createElement("div");h.id="pcauto";h.className="mu";h.style.cssText="color:#1b8a3a;font-weight:600;margin:4px 0";c.insertAdjacentElement("afterend",h)}h.textContent="✨ Category found automatically — change it if wrong"}
+ else if(c.dataset.auto==="1"){c.value="";c.dataset.auto="";var h2=document.getElementById("pcauto");if(h2)h2.textContent=""}
+},true);
 })();
 </script>
 </body></html>

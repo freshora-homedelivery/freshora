@@ -330,7 +330,7 @@ return go2.map(function(gk){var l=(window.adFirst?adFirst(g[gk]):g[gk]).slice(0,
 if(id==="help")return '<div class="nf" style="'+bst(b)+'"><h2>'+esc(b.title||"Couldn't find what you are looking for?")+'</h2>'+(b.text?'<p>'+esc(b.text)+'</p>':'')+'<button class="add ex" data-c="All">'+esc(b.button||"Explore now")+'</button></div>';
 if(id.indexOf("c_")===0)return '<div class="cb" style="'+bst(b)+'"><h2>'+esc(b.title||"")+'</h2>'+(b.text?'<p>'+esc(b.text)+'</p>':'')+(b.button?'<button class="add ex" data-c="All">'+esc(b.button)+'</button>':'')+'</div>';return""}
 function homeR(){var o=hord(),first=o[0]==="offers"&&(HOME.b.offers||{}).show!==false;
-$("hh").innerHTML='<div class="yh"><div class="hr1"><a class="av" href="#profile" aria-label="Profile">'+(user&&user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="">':esc((uname()||"F").charAt(0).toUpperCase()))+'</a><div class="hg"><b id="locT">'+esc(hname()||"Hello there 👋")+'</b><small>📍 '+(dist!=null?"Delivering to you · "+dist.toFixed(1)+" km":"Kalladka, Karnataka")+'</small></div>'+(window.wPill?wPill():"")+'<a class="circ gl" href="#offers" aria-label="Offers">🔔</a></div><div class="sbar gl"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="hs" placeholder="Search fresh vegetables, fruits…" aria-label="Search"><button type="button" id="mic" aria-label="Voice search"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" id="flt" aria-label="Filters"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>'+'</div>'+(first?'<div class="hb" style="margin-top:16px">'+blkH("offers",true)+'</div>':"");
+$("hh").innerHTML='<div class="yh"><div class="hr1"><a class="av" href="#profile" aria-label="Profile">'+(user&&user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="">':esc((uname()||"F").charAt(0).toUpperCase()))+'</a><div class="hg"><b id="locT">'+esc(hname()||"Hello there 👋")+'</b><small>📍 '+(dist!=null?"Delivering to you · "+dist.toFixed(1)+" km":"Kalladka, Karnataka")+'</small></div>'+(window.wPill?wPill():"")+'<a class="circ gl" href="#offers" aria-label="Offers">🔔</a></div><div class="sbar gl"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="hs" placeholder="Search or ask: milk, haalu, breakfast…" aria-label="Search"><button type="button" id="mic" aria-label="Voice search"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" id="flt" aria-label="Filters"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>'+'</div>'+(first?'<div class="hb" style="margin-top:16px">'+blkH("offers",true)+'</div>':"");
 if(!ready){$("hp").innerHTML='<div class="skl"><div class="sk1"></div><div class="skg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';locUi();return}
 $("hp").innerHTML=(window.adRow?adRow():"")+(window.brRow?brRow():"")+o.filter(function(k,i){return!(first&&i===0)}).map(function(k){var h=blkH(k,false);return h?'<div class="hb">'+h+'</div>':""}).join("");if(window.bnRestore)bnRestore();locUi()}
 function all(){var c=calc();ls("cart",JSON.stringify(qty));document.querySelectorAll(".cn").forEach(function(b){b.hidden=!c.n;b.textContent=c.n});
@@ -766,7 +766,7 @@ var FL={price:"",rating:"",o1:"",o2:""};
 function lc(x){return String(x==null?"":x).trim().toLowerCase()}
 function colp(base){var gs={},out=[];base.forEach(function(i){i._vn=0;if(i.group){var g=gs[i.group];if(!g){g=gs[i.group]=[];out.push(g)}g.push(i)}else out.push(i)});return out.map(function(x){if(!Array.isArray(x))return x;var ins=x.filter(function(i){return i.inStock!==false}),pool=ins.length?ins:x,rep=pool.slice().sort(function(a,b){return a.price-b.price})[0],pr=x.map(function(i){return Number(i.price)||0});rep._vn=x.length;rep._vmin=Math.min.apply(0,pr);rep._vmax=Math.max.apply(0,pr);return rep})}
 var PR=[["","Price"],["0-100","Under ₹100"],["100-500","₹100 – ₹500"],["500-1000","₹500 – ₹1000"],["1000-5000","₹1000 – ₹5000"],["5000-999999","Above ₹5000"]];
-function baseList(skipOpt){var qq=document.getElementById("aq").value.toLowerCase();return items.filter(function(i){return chOf(i)===chan&&(!window.BRAND||i.brand===window.BRAND)&&(cat==="All"||i.category===cat||(cat.charAt(0)==="@"&&grpOf(i.category)===cat.slice(1)))&&String(i.name).toLowerCase().indexOf(qq)>-1})}
+function baseList(skipOpt){var qq=document.getElementById("aq").value.toLowerCase();return items.filter(function(i){return chOf(i)===chan&&(!window.BRAND||i.brand===window.BRAND)&&(cat==="All"||i.category===cat||(cat.charAt(0)==="@"&&grpOf(i.category)===cat.slice(1)))&&(window.smartHit?smartHit(i,qq):String(i.name).toLowerCase().indexOf(qq)>-1)})}
 function filt(l){return l.filter(function(i){if(FL.price){var r=FL.price.split("-");if(!(i.price>=+r[0]&&i.price<=+r[1]))return false}
  if(FL.rating){var a=window.rvAvg&&rvAvg(i.id);if(!a||a.a<+FL.rating)return false}
  if(FL.o1&&lc(i.vlabel)!==lc(FL.o1))return false;if(FL.o2&&lc(i.vlabel2)!==lc(FL.o2))return false;return true})}
@@ -1016,4 +1016,61 @@ body.mall .fab2{box-shadow:0 8px 22px rgba(29,111,216,.35)!important}
 .trs img{height:44px;width:auto;max-width:88px;object-fit:contain}
 .trs b{font-size:11.5px;font-weight:700;color:#13241a;line-height:1.2}
 </style>
+<style id="sgs">
+#sgx{position:fixed;z-index:9000;background:#fff;border-radius:16px;box-shadow:0 14px 34px rgba(19,36,26,.22);border:1px solid #e3ebe4;overflow:hidden;display:none;max-height:56vh;overflow-y:auto}
+#sgx button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f0f4f1;padding:12px 14px;font:600 15px inherit;color:#13241a}
+#sgx button:last-child{border-bottom:0}
+#sgx button:active{background:#eef6ef}
+#sgx i{font-style:normal;color:#8a998f;font-size:14px;flex:none}
+#sgx em{font-style:normal;color:#66766c;font-weight:500}
+#sgx b{font-weight:800}
+#sgx small{margin-left:auto;font-size:11px;font-weight:700;color:#1b8a3a;background:#e4f3e7;border-radius:8px;padding:2px 8px;flex:none}
+</style>
+<script>(function(){
+var box=document.createElement("div");box.id="sgx";document.body.appendChild(box);var cur=null;
+function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hide(){box.style.display="none";cur=null}
+function build(q){q=q.trim().toLowerCase();if(!q||typeof items==="undefined")return[];
+var seen={},out=[],pool=items.filter(function(i){try{return chOf(i)===chan&&i.inStock!==false}catch(e){return true}});
+function add(txt,kind,rank){var k=kind+"|"+txt.toLowerCase();if(seen[k])return;seen[k]=1;out.push({t:txt,k:kind,r:rank})}
+pool.forEach(function(i){var n=String(i.name||"").replace(/\s+/g," ").trim(),l=n.toLowerCase();
+if(l.indexOf(q)===0)add(n,"",0);else{var ws=l.split(/[\s\-–,()\/]+/);for(var w=1;w<ws.length;w++){if(ws[w].indexOf(q)===0){add(n,"",1);break}}}
+var b=String(i.brand||"");if(b&&b.toLowerCase().indexOf(q)===0)add(b,"brand",0);
+var c=String(i.category||"");if(c&&c.toLowerCase().indexOf(q)===0)add(c,"category",0)});
+if(out.length<5&&window.smartHit&&q.length>=3){pool.forEach(function(i){if(out.length<8&&window.smartHit(i,q))add(String(i.name||"").replace(/\s+/g," ").trim(),"",2)})}
+out.sort(function(a,b){return a.r-b.r||(a.k===b.k?a.t.length-b.t.length:(a.k===""?-1:1))});
+var firsts={};return out.filter(function(o){var key=o.k+"|"+o.t.toLowerCase().split(" ")[0];firsts[key]=(firsts[key]||0)+1;return firsts[key]<=4}).slice(0,8)}
+function show(inp){var q=inp.value,res=build(q);if(!res.length){hide();return}cur=inp;
+var rc=(inp.closest(".sbar")||inp).getBoundingClientRect();
+box.style.left=rc.left+"px";box.style.width=rc.width+"px";box.style.top=(rc.bottom+6)+"px";
+box.innerHTML=res.map(function(o,ix){var t=o.t,l=t.toLowerCase(),p=l.indexOf(q.trim().toLowerCase());if(p<0)p=0;var ql=q.trim().length;
+var h=esc2(t.slice(0,p))+"<b>"+esc2(t.slice(p,p+ql))+"</b><em>"+esc2(t.slice(p+ql))+"</em>";
+return '<button type="button" data-ix="'+ix+'"><i>🔍</i><span>'+h+'</span>'+(o.k?'<small>'+(o.k==="brand"?"Brand":"Category")+'</small>':'')+'</button>'}).join("");
+box._r=res;box.style.display="block"}
+document.addEventListener("input",function(e){var t=e.target;if(t&&(t.id==="hs"||t.id==="aq")&&!t._sg)show(t)},true);
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&(t.id==="hs"||t.id==="aq")&&t.value)show(t)});
+document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("#sgx button");if(b){e.preventDefault();var o=box._r[+b.dataset.ix],inp=cur;if(inp&&o){inp._sg=1;inp.value=o.t;inp.dispatchEvent(new Event("input",{bubbles:true}));inp._sg=0;try{inp.blur()}catch(x){}}hide();return}
+if(!e.target.closest||(!e.target.closest("#sgx")&&e.target.id!=="hs"&&e.target.id!=="aq"))hide()},true);
+addEventListener("hashchange",hide);addEventListener("scroll",hide,true);
+document.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key==="Escape")hide()})
+})()</script>
+<script>
+/* Smart search (free, runs on the phone): typo-proof, English/Hindi/Kannada words, and ideas like "breakfast" */
+(function(){
+var SYN={milk:"haalu paal doodh dudh",curd:"dahi mosaru thayir yogurt",onion:"eerulli pyaz kanda",tomato:"tamatar tamato",potato:"aloo alugadde batata",egg:"eggs mutte anda",rice:"akki chawal",sugar:"sakkare cheeni",oil:"enne tel",banana:"baale kela",water:"neeru pani",bread:"pav loaf",chicken:"kozhi murgi",tea:"chai chaha",coffee:"kapi kaapi",biscuit:"biscuits cookies",biscuits:"biscuit cookies",chips:"wafers crisps",soap:"sabun",butter:"benne makhan",paneer:"cottage cheese",ginger:"shunti adrak",garlic:"bellulli lasun",chilli:"menasinakai mirchi",dal:"bele daal lentil",atta:"wheat flour godhi",salt:"uppu namak",coriander:"kothambari dhaniya",lemon:"nimbe nimbu",apple:"seb",mango:"mavinahannu aam",cola:"cold drink soft drink pepsi coke",juice:"drink",detergent:"washing powder surf",toothpaste:"colgate paste"};
+var IDEA={breakfast:"bread egg eggs milk oats poha butter jam tea coffee banana",snack:"chips biscuit biscuits namkeen popcorn chocolate",snacks:"chips biscuit biscuits namkeen popcorn chocolate",dinner:"rice dal atta paneer chicken vegetable",cooking:"oil salt masala atta rice dal sugar",cleaning:"detergent cleaner soap dishwash",drinks:"juice cola milkshake water soda",healthy:"fruit vegetable milk oats egg",party:"chips cola juice chocolate biscuit",baby:"milk biscuit fruit",sweet:"chocolate sugar jaggery milkshake"};
+var cache={};
+function words(t){return String(t||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(Boolean)}
+function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i],mn=i;for(j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<mn)mn=c[j]}if(mn>m)return m+1;p=c}return p[b.length]}
+function hay(i){var k=i.id+"|"+i.name+"|"+i.brand+"|"+i.category;if(cache[k])return cache[k];var t=(i.name||"")+" "+(i.brand||"")+" "+(i.category||"")+" "+(i.pack||"");var w=words(t);var h={t:w.join(" "),w:w};cache[k]=h;return h}
+function expand(tok){var out=[tok];Object.keys(SYN).forEach(function(k){if(k===tok||SYN[k].split(" ").indexOf(tok)>-1){out.push(k);out=out.concat(SYN[k].split(" "))}});if(IDEA[tok])out=out.concat(IDEA[tok].split(" "));return out}
+function tokHit(h,tok){var alts=expand(tok),m=tok.length>=7?2:tok.length>=4?1:0,a,w,j;
+ for(a=0;a<alts.length;a++){var x=alts[a];if(h.t.indexOf(x)>-1)return true}
+ if(m){var m2=tok.length>=5?2:m;for(w=0;w<h.w.length;w++){if(lev(tok,h.w[w].slice(0,Math.max(tok.length,3)),1)<=1||lev(tok,h.w[w],m2)<=m2)return true}}
+ return false}
+window.smartHit=function(i,q){q=String(q||"").toLowerCase().trim();if(!q)return true;var h=hay(i);if(h.t.indexOf(q)>-1)return true;var ts=words(q);if(!ts.length)return true;
+ if(ts.length===1&&IDEA[ts[0]]){return tokHit(h,ts[0])}
+ return ts.every(function(t){return tokHit(h,t)})};
+})();
+</script>
 </body></html>
