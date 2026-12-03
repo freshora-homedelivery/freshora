@@ -54,6 +54,9 @@ jobs:
           OWNER="${GITHUB_REPOSITORY%%/*}"
           REPO="${GITHUB_REPOSITORY##*/}"
           if [[ "${REPO,,}" == *.github.io ]]; then BASE="https://${REPO,,}"; else BASE="https://${OWNER,,}.github.io/${REPO}"; fi
+          # Your own domain. Leave empty ("") to use the github.io address instead.
+          CUSTOM_DOMAIN="freshorakart.in"
+          if [ -n "$CUSTOM_DOMAIN" ]; then BASE="https://$CUSTOM_DOMAIN"; fi
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           echo "Live site: $BASE"
 
@@ -79,7 +82,7 @@ jobs:
             "server": {
               "url": "$BASE/$PAGE",
               "androidScheme": "https",
-              "allowNavigation": ["*.github.io","*.firebaseapp.com","*.googleapis.com","*.gstatic.com","*.razorpay.com","*.google.com","*.firebaseio.com","*.cloudfunctions.net"]
+              "allowNavigation": ["*.github.io","freshorakart.in","*.freshorakart.in","*.firebaseapp.com","*.googleapis.com","*.gstatic.com","*.razorpay.com","*.google.com","*.firebaseio.com","*.cloudfunctions.net"]
             },
             "android": { "appendUserAgent": "FreshoraApp" }
           }
