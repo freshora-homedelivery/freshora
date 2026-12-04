@@ -51,7 +51,7 @@ em{font-style:normal;font-size:12px;font-weight:700;display:block}.up{color:#16a
 <div class="lg" id="login"><h1>Freshora</h1><p class="mu">Admin panel. Sign in to manage your store.</p>
 <label for="em">Email</label><input id="em" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
 <div class="msg" id="lm"></div><button class="b big" id="lb">Sign in</button></div>
-<div id="app" hidden><aside class="sd"><div class="brand"><i>🥬</i>Freshora</div><nav class="tb"><button data-t="dash" class="on"><span>📊</span>Dashboard</button><button data-t="orders"><span>📦</span>Orders</button><button data-t="prods"><span>🛍️</span>Products</button><button data-t="delivery"><span>🛵</span>Delivery</button><button data-t="wallet"><span>💰</span>Wallet</button><button data-t="ads"><span>📢</span>Ads</button><button data-t="reviews"><span>⭐</span>Reviews</button><button data-t="assist"><span>🤖</span>Assistant</button><button data-t="bulk"><span>⬆️</span>Bulk upload</button><button data-t="brands"><span>🏷️</span>Brands</button><button data-t="fixcat"><span>🧹</span>Fix categories</button><button data-t="api"><span>🔑</span>API</button><button data-t="cust"><span>👥</span>Customers</button><button data-t="cps"><span>🏷️</span>Coupons</button><button data-t="posters"><span>🖼️</span>Posters</button><button data-t="design"><span>🎨</span>Design</button><button data-t="set"><span>⚙️</span>Settings</button></nav><div class="sdf">Freshora Admin</div></aside>
+<div id="app" hidden><aside class="sd"><div class="brand"><i>🥬</i>Freshora</div><nav class="tb"><button data-t="dash" class="on"><span>📊</span>Dashboard</button><button data-t="orders"><span>📦</span>Orders</button><button data-t="prods"><span>🛍️</span>Products</button><button data-t="delivery"><span>🛵</span>Delivery</button><button data-t="wallet"><span>💰</span>Wallet</button><button data-t="ads"><span>📢</span>Ads</button><button data-t="reviews"><span>⭐</span>Reviews</button><button data-t="assist"><span>🤖</span>Assistant</button><button data-t="bulk"><span>⬆️</span>Bulk upload</button><button data-t="brands"><span>🏷️</span>Brands</button><button data-t="fixcat"><span>🧹</span>Fix categories</button><button data-t="speed"><span>⚡</span>Speed check</button><button data-t="api"><span>🔑</span>API</button><button data-t="cust"><span>👥</span>Customers</button><button data-t="cps"><span>🏷️</span>Coupons</button><button data-t="posters"><span>🖼️</span>Posters</button><button data-t="design"><span>🎨</span>Design</button><button data-t="set"><span>⚙️</span>Settings</button></nav><div class="sdf">Freshora Admin</div></aside>
 <div class="mn"><header class="top"><h1 id="pt">Dashboard</h1><button class="so" id="so2" data-act="qopen">Store</button><button class="ib" data-act="go" data-v="orders" aria-label="New orders">🔔<i id="nb" hidden>0</i></button><button class="b2" id="out">Sign out</button></header><main id="main"></main></div></div>
 <div class="md" id="md" hidden data-act="close"><div class="sheet" id="sheet"></div></div><div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -137,6 +137,7 @@ function lst(){chrome();var L=$("lst");if(!L)return;
  if(tab==="assist"){if(!$("astw")){L.innerHTML=astTab();astBind()}return}
  if(tab==="bulk"){if(!$("blkw"))L.innerHTML=bulkTab();return}
  if(tab==="api"){if(!$("apiw")){L.innerHTML=apiTab();apiBind()}return}
+ if(tab==="speed"){if(!$("spw")||window.__spdirty){window.__spdirty=false;L.innerHTML=window.spTab();window.spBind()}return}
  if(tab==="fixcat"){if(!$("fxw")||window.__fxdirty){window.__fxdirty=false;L.innerHTML=window.fxTab();window.fxBind()}return}
  if(tab==="brands"){if(!$("brw")||window.__brdirty!==false){L.innerHTML=window.brTab();window.brBind()}return}
  if(tab==="dash")L.innerHTML=dash();
@@ -924,6 +925,35 @@ document.addEventListener("input",function(e){var t=e.target;if(!t)return;
  if(cat){c.value=cat;c.dataset.auto="1";c.dataset.man="";var h=document.getElementById("pcauto");if(!h){h=document.createElement("div");h.id="pcauto";h.className="mu";h.style.cssText="color:#1b8a3a;font-weight:600;margin:4px 0";c.insertAdjacentElement("afterend",h)}h.textContent="✨ Category found automatically — change it if wrong"}
  else if(c.dataset.auto==="1"){c.value="";c.dataset.auto="";var h2=document.getElementById("pcauto");if(h2)h2.textContent=""}
 },true);
+})();
+</script>
+<script>
+/* Speed check: finds heavy product pictures and shrinks them so the shop opens faster */
+(function(){
+function isData(v){return typeof v==="string"&&v.indexOf("data:image")===0}
+function kb(n){return Math.round(n/1024)}
+function scan(){var tot=0,heavy=[],n=0,data=0,urls=0;(typeof items!=="undefined"?items:[]).forEach(function(i){var sz=0,fields=[];
+ if(typeof i.image==="string"){sz+=i.image.length;fields.push("image");if(isData(i.image))data++;else if(/^https?:/.test(i.image))urls++}
+ (Array.isArray(i.images)?i.images:[]).forEach(function(m,ix){["l","u"].forEach(function(k){if(m&&typeof m[k]==="string"){sz+=m[k].length;fields.push("images."+ix+"."+k)}})});
+ n++;tot+=sz;if(sz>60000)heavy.push({id:i.id,name:i.name,kb:kb(sz)})});
+ heavy.sort(function(a,b){return b.kb-a.kb});return {n:n,total:tot,heavy:heavy,data:data,urls:urls}}
+function shrink(u,max,q){return new Promise(function(res){if(!isData(u)){res(u);return}var im=new Image();im.onload=function(){var w=im.width,h=im.height,r=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*r);c.height=Math.round(h*r);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);var o=c.toDataURL("image/jpeg",q);res(o.length<u.length?o:u)};im.onerror=function(){res(u)};im.src=u})}
+window.spTab=function(){var r=scan();window.__sp=r;
+ return '<div id="spw"><div class="card"><b style="font-size:17px">⚡ Speed check</b><p class="mu" style="margin:6px 0">Customers download every product when they open the shop. Big pictures make that slow. This checks your pictures and can make them smaller, without changing how they look on a phone.</p>'+
+ '<div class="rw"><span>Products</span><b>'+r.n+'</b></div><div class="rw"><span>Total picture data</span><b>'+(r.total/1048576).toFixed(1)+' MB</b></div><div class="rw"><span>Average per product</span><b>'+(r.n?kb(r.total/r.n):0)+' KB</b></div><div class="rw"><span>Pictures saved inside the product</span><b>'+r.data+'</b></div><div class="rw"><span>Pictures saved as web links</span><b>'+r.urls+'</b></div>'+
+ '<p class="mu" style="margin-top:8px">'+(r.total/Math.max(1,r.n)>40000?'<b style="color:#c0392b">Your pictures are heavy. Shrinking will make the shop load much faster.</b>':'<b style="color:#1b8a3a">Picture size looks fine.</b>')+'</p><div class="msg" id="spm"></div>'+
+ (r.heavy.length?'<button class="b" id="spgo" type="button" style="width:100%;margin-top:8px">Make '+r.heavy.length+' heavy product'+(r.heavy.length===1?'':'s')+' lighter</button>':'')+'</div>'+
+ (r.heavy.length?'<div class="card"><b>Heaviest products</b>'+r.heavy.slice(0,10).map(function(h){return '<div class="rw" style="padding:7px 0;border-top:1px solid var(--l)"><span>'+esc(h.name)+'</span><b>'+h.kb+' KB</b></div>'}).join("")+'</div>':'')+'</div>'};
+window.spBind=function(){var g=document.getElementById("spgo"),m=document.getElementById("spm");if(!g)return;
+ g.onclick=function(){var list=window.__sp.heavy.slice(),done=0,saved=0;g.disabled=true;
+  function next(){if(!list.length){m.textContent="Done. "+done+" product"+(done===1?"":"s")+" made lighter (about "+(saved/1048576).toFixed(1)+" MB saved).";window.__spdirty=true;setTimeout(function(){try{lst()}catch(e){}},1200);return}
+   var h=list.shift(),it=items.filter(function(x){return x.id===h.id})[0];if(!it){next();return}
+   m.textContent="Working… "+done+" done, "+(list.length+1)+" left";
+   var before=(typeof it.image==="string"?it.image.length:0)+JSON.stringify(it.images||[]).length,upd={},jobs=[];
+   if(isData(it.image))jobs.push(shrink(it.image,640,0.78).then(function(v){upd.image=v}));
+   if(Array.isArray(it.images)){var arr=JSON.parse(JSON.stringify(it.images));upd.images=arr;arr.forEach(function(mm){if(mm&&isData(mm.l))jobs.push(shrink(mm.l,900,0.78).then(function(v){mm.l=v}));if(mm&&isData(mm.u))jobs.push(shrink(mm.u,320,0.75).then(function(v){mm.u=v}))})}
+   Promise.all(jobs).then(function(){var after=(typeof upd.image==="string"?upd.image.length:(typeof it.image==="string"?it.image.length:0))+JSON.stringify(upd.images||it.images||[]).length;if(after<before){return adb.doc("items/"+it.id).update(upd).then(function(){done++;saved+=before-after})}}).then(next).catch(function(e){m.textContent="Stopped: "+(e&&e.message||e);g.disabled=false})}
+  next()}};
 })();
 </script>
 </body></html>
