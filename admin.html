@@ -309,9 +309,9 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-act]
  if(a==="stock")adb.doc("items/"+id).update({inStock:v==="true"});
  if(a==="delprod"&&confirm("Delete this product?"))adb.doc("items/"+id).delete();
  if(a==="pstset"){$("pst").value=v}if(a==="rmimg"){pimg="";$("pv").innerHTML=esc($("pe").value||"🥬")}
- if(a==="saveprod"){var n=$("pn").value.trim(),p=Number($("pp").value),c=$("pc").value.trim()||"Others";if(!n||!(p>=0)||$("pp").value===""){$("pm").textContent="Enter a name and price.";return}
+ if(a==="saveprod"){var n=$("pn").value.trim(),p=Number($("pp").value),c=$("pc").value.trim()||"Others";try{var fz=window.fuzzyCat&&fuzzyCat(c);if(fz)c=fz.name}catch(e){}if(!n||!(p>=0)||$("pp").value===""){$("pm").textContent="Enter a name and price.";return}
   var ln=function(i){return $(i).value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};var dd={desc:$("pdc").value.trim(),hl:ln("phl"),info:ln("pif"),pack:$("ppk").value.trim(),step:Number($("pst").value)||250,name:n,price:p,unit:$("pu").value,category:c,channel:$("pch").value,veg:($("pveg").value==="veg"?true:$("pveg").value==="non"?false:null),time:($("ptm").value||"").trim(),rating:Number($("prt").value)||0,local:!!($("ploc")&&$("ploc").checked),emoji:$("pe").value.trim(),image:(pimgs[0]?pimgs[0].u:""),images:pimgs,mrp:Number($("pmr").value)||0,inStock:$("pk").checked,video:$("pvd").value.trim(),adOn:$("pad").checked,adBrand:$("pab").value.trim(),adUntil:$("pau").value,adRank:Number($("par").value)||0,brand:($("pbr")?$("pbr").value.trim():"")};var paid=Number($("pap").value)||0;if(window.vSave&&vSave(dd,paid,editId,c))return;
-  (editId?adb.doc("items/"+editId).update(dd).then(function(){return editId}):adb.collection("items").add(dd).then(function(r){return r.id})).then(function(pid){if(dd.adOn||paid)adb.doc("adStats/"+pid).set({paid:paid},{merge:true}).catch(function(){});if(!cats.some(function(x){return x.name===c}))adb.collection("categories").add({name:c,emoji:dd.emoji||"🥬",order:Date.now(),channel:dd.channel});close();toast("Product saved")}).catch(function(){$("pm").textContent="Could not save. Try a smaller photo."})}
+  (editId?adb.doc("items/"+editId).update(dd).then(function(){return editId}):adb.collection("items").add(dd).then(function(r){return r.id})).then(function(pid){if(dd.adOn||paid)adb.doc("adStats/"+pid).set({paid:paid},{merge:true}).catch(function(){});if(!cats.some(function(x){return String(x.name||"").trim().toLowerCase()===String(c||"").trim().toLowerCase()}))adb.collection("categories").add({name:c,emoji:dd.emoji||"🥬",order:Date.now(),channel:dd.channel});close();toast("Product saved")}).catch(function(){$("pm").textContent="Could not save. Try a smaller photo."})}
  if(a==="newoffer")offForm();if(a==="edoffer")offForm(find(offs,id));
  if(a==="obg"){ofBg=OFG[v];ofprev()}if(a==="rmoi"){ofI="";ofprev()}
  if(a==="ofact")adb.doc("offers/"+id).update({active:v==="true"});
@@ -545,7 +545,7 @@ var READ={
 };
 /* ---------- write tools: describe() builds the confirm card, WRITE does the saving ---------- */
 function arr(v){return Array.isArray(v)?v.map(function(x){return String(x).trim()}).filter(Boolean):[]}
-function catOf(n){n=String(n||"").trim().toLowerCase();return(window.cats||[]).filter(function(c){return String(c.name).toLowerCase()===n})[0]}
+function catOf(n){return window.fuzzyCat?fuzzyCat(n):undefined}
 function imgsOf(ix){return arr0(ix).map(function(i){return AS.all[Number(i)-1]}).filter(Boolean)}
 function arr0(v){return Array.isArray(v)?v:[]}
 function byId(id){return(window.items||[]).filter(function(i){return i.id===id})[0]}
@@ -785,7 +785,7 @@ async function importAll(){var m=document.getElementById("blkm"),upd=document.ge
  try{for(var i=0;i<ops.length;i+=400){m.textContent="Saving "+Math.min(i+400,ops.length)+" / "+ops.length+"…";var b=adb.batch();ops.slice(i,i+400).forEach(function(o){if(o.u)b.update(o.ref,o.d);else b.set(o.ref,o.d)});await b.commit()}
   B.plan=[];B.rows=[];B.files={};render();document.getElementById("blkdone").innerHTML='<div class="card" style="border-color:var(--g)"><b style="color:var(--g)">✔ Done: '+nNew+' added, '+nUpd+' updated.</b></div>';toast("Import finished")}
  catch(e){m.textContent="Could not save: "+(e&&e.message||e)+". Nothing after this point was saved; check your internet and try again.";btn.disabled=false}}
-function catOfName(n){n=lc(n);return(window.cats||[]).filter(function(c){return lc(c.name)===n})[0]}
+function catOfName(n){return window.fuzzyCat?fuzzyCat(n):undefined}
 function exportRows(){var rows=[COLS];items.slice().sort(function(a,b){return String(a.gname||a.name).localeCompare(String(b.gname||b.name))}).forEach(function(i){rows.push([i.gname||i.name,i.category,i.channel==="mall"?"Mall":"Fresh",i.unit,i.price,i.mrp||"",i.vlabel||"",i.vlabel2||"",i.pack||"",i.desc||"",(i.hl||[]).join("; "),i.inStock===false?"No":"Yes",""])});return rows}
 function sample(){return[COLS,["Tomato","Vegetables","Fresh","kg",40,45,"","","","Fresh red tomatoes","Farm fresh; No pesticide","Yes","tomato"],["Milkshake","Beverages","Fresh","piece",30,35,"Chocolate","200 ml","","Creamy milkshake","","Yes","milkshake-choc"],["Milkshake","Beverages","Fresh","piece",55,60,"Mango","500 ml","","","","Yes","milkshake-mango"],["Bluetooth Earbuds","Electronics","Mall","piece",799,1499,"","","","Wireless earbuds, 20 h battery","Bluetooth 5.3; Type-C charging","Yes","earbuds"]]}
 /* quick price change */
@@ -1051,4 +1051,22 @@ window.__billWhen=function(o){try{var v=typeof when==="function"?when(o):"";retu
 })();
 </script>
 
+<script id="fuzzycat">
+/* Match a typed category (even half of the name, any capital letters) to an existing category */
+(function(){
+var STOP={and:1,the:1,of:1,n:1,"&":1,for:1,in:1};
+function norm(v){return String(v||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9\u0900-\u0dff]+/g," ").trim()}
+function tok(v){return norm(v).split(" ").filter(function(w){return w&&!STOP[w]})}
+function same(a,b){if(a===b)return true;if(a.length>=3&&b.indexOf(a)===0)return true;if(b.length>=3&&a.indexOf(b)===0)return true;if(a.length>3&&b.length>3&&(a+"s"===b||b+"s"===a||a+"es"===b||b+"es"===a))return true;return false}
+function cover(A,B){var n=0;A.forEach(function(x){if(B.some(function(y){return same(x,y)}))n++});return n}
+window.fuzzyCat=function(name){var list=window.cats||[],nn=norm(name);if(!nn)return undefined;
+ var ex=list.filter(function(c){return norm(c.name)===nn})[0];if(ex)return ex;
+ var T=tok(name);if(!T.length)return undefined;var best=[],bs=0;
+ list.forEach(function(c){var K=tok(c.name);if(!K.length)return;var a=cover(T,K),b=cover(K,T);
+  if(a!==T.length&&b!==K.length)return;   /* all typed words are in the category, or all category words are in what was typed */
+  var sc=Math.max(a,b)/Math.max(T.length,K.length);
+  if(sc>bs+1e-9){bs=sc;best=[c]}else if(Math.abs(sc-bs)<1e-9)best.push(c)});
+ return best.length===1?best[0]:undefined};
+})();
+</script>
 </body></html>
