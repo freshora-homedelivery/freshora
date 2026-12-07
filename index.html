@@ -405,7 +405,7 @@ function ordR(){var w=$("ordw");if(!w||view!=="track")return;
  if(oSel&&oMap[oSel]){var o=oMap[oSel],i=STEPS.indexOf(o.status),dn=o.status==="Delivered";
   w.innerHTML='<button class="ch" data-ob style="margin:0 0 6px">\u2190 All orders</button>'+oBan(o)+'<div class="bx"><div class="rw"><b style="font-size:18px">Order #'+esc(o.id)+'</b>'+oSt(o)+'</div><div class="mu">'+esc(oWhen(o))+'</div>'
   +(hideTl(o)?'':o.status==="Cancelled"?'<p class="msg">This order was cancelled.</p>':'<ul class="tl2">'+OST.map(function(s,k){return'<li class="'+(k<=i?'on':'')+'"><span class="dot">'+(k<=i?'\u2713':'')+'</span><div><b>'+s+'</b><small>'+(k===i?OSUB[k]:k<i?"Done":"")+'</small></div></li>'}).join("")+'</ul>')+'</div>'
-  +((o.status==="Packed"||o.status==="Out for delivery")&&(o.riderName||o.dcode)?'<div class="bx rdb"><div class="rw"><div><b>'+(o.riderName?'\uD83D\uDEF5 '+esc(o.riderName):'\uD83D\uDEF5 Delivery partner')+'</b><div class="mu">'+(o.riderName?'Your delivery partner':'Will be assigned soon')+'</div></div>'+(o.riderPhone?'<a class="circ" href="tel:'+esc(o.riderPhone)+'" aria-label="Call rider" style="text-decoration:none">\uD83D\uDCDE</a>':'')+'</div>'+(o.dcode?'<div class="dcd"><span>Delivery code</span><b>'+esc(o.dcode)+'</b><small>Tell this code to the rider when you receive your order</small></div>':'')+'</div>':'')+(o.status==="Out for delivery"?'<button class="add" data-live="'+esc(o.id)+'" style="padding:15px;font-size:17px">\uD83D\uDCCD Track live location</button>':'')
+  +((o.status==="Packed"||o.status==="Out for delivery")&&(o.riderName||o.dcode)?'<div class="bx rdb"><div class="rw"><div><b>'+(o.riderName?'\uD83D\uDEF5 '+esc(o.riderName):'\uD83D\uDEF5 Delivery partner')+'</b><div class="mu">'+(o.riderName?'Your delivery partner':'Will be assigned soon')+'</div></div>'+((window.VC&&VC.on()&&user&&o.uid===user.uid&&o.riderId)?'<button type="button" class="circ" data-vc="'+esc(o.id)+'" data-vn="Delivery partner" aria-label="Call rider free" style="border:0">\uD83D\uDCDE</button>':(o.riderPhone&&!(window.VC&&VC.on())?'<a class="circ" href="tel:'+esc(o.riderPhone)+'" aria-label="Call rider" style="text-decoration:none">\uD83D\uDCDE</a>':''))+'</div>'+(o.dcode?'<div class="dcd"><span>Delivery code</span><b>'+esc(o.dcode)+'</b><small>Tell this code to the rider when you receive your order</small></div>':'')+'</div>':'')+(o.status==="Out for delivery"?'<button class="add" data-live="'+esc(o.id)+'" style="padding:15px;font-size:17px">\uD83D\uDCCD Track live location</button>':'')
   +'<div class="bx"><h3>Products</h3>'+(o.items||[]).map(function(x){return'<div class="pl">'+oTh(x)+'<div><b>'+esc(x.name)+'</b><br><span class="mu">'+ll(x)+'</span></div><b>\u20B9'+esc(la(x))+'</b></div>'}).join("")+'</div>'
   +'<div class="bx"><div class="rw"><span>Subtotal</span><span>\u20B9'+esc(o.subtotal)+'</span></div>'+(o.discount?'<div class="rw"><span>Coupon '+esc(o.coupon||"")+'</span><b style="color:var(--pri)">\u2212\u20B9'+esc(o.discount)+'</b></div>':'')+'<div class="rw"><span>Delivery</span><span>'+(o.delivery?'\u20B9'+esc(o.delivery):'FREE')+'</span></div><div class="rw tt"><span>Total</span><span>\u20B9'+esc(o.total)+'</span></div><div style="margin-top:8px">'+oPay(o)+'</div></div>'
   +'<div class="bx"><h3>Delivery address</h3><p style="margin:0">'+esc(o.name||"")+'<br>'+esc(o.address||"")+'</p></div>'
@@ -1553,5 +1553,69 @@ var _o=ordR;ordR=function(){_o.apply(this,arguments);try{var w=document.getEleme
 }catch(e){}};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-oc]");if(!b)return;e.preventDefault();e.stopPropagation();window.__oc=b.getAttribute("data-oc");window.__ocu=1;ordR()},true);
 })();
+</script>
+<script id="vcjs">
+/* Freshora in-app voice call (WebRTC, signalling through Firestore). Numbers are never shown. */
+(function(){
+var C=null,pc=null,cur=null,subs=[],tmr=null,tick=null,t0=0,rg=null,W={},H={},q=[],muted=false,ac=null,ui=null,au=null;
+function $(i){return document.getElementById(i)}
+function ice(){var s=C.S()||{},a=[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}];if(s.turnUrl)a.push({urls:String(s.turnUrl).split(",").map(function(x){return x.trim()}).filter(Boolean),username:s.turnUser||"",credential:s.turnPass||""});return{iceServers:a}}
+function on(){var s=C&&C.S&&C.S()||{};return s.vcOn===true}
+function css(){if($("vccss"))return;var s=document.createElement("style");s.id="vccss";s.textContent='#vcm{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#0b3d1a,#031d05);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:inherit;padding:24px;text-align:center}#vcm[hidden]{display:none}#vcm .vca{width:104px;height:104px;border-radius:50%;background:#fff;color:#0f7a32;display:grid;place-items:center;font-size:44px;font-weight:900;box-shadow:0 0 0 0 rgba(120,255,150,.5);animation:vcp 1.6s infinite}#vcm h2{margin:10px 0 0;font-size:26px;font-weight:800}#vcm p{margin:0;opacity:.8;font-size:15px}#vcm .vcr{display:flex;gap:26px;margin-top:34px}#vcm button{border:0;width:72px;height:72px;border-radius:50%;font-size:28px;color:#fff;cursor:pointer}#vcm .vcg{background:#1db954}#vcm .vcx{background:#e53935}#vcm .vcmt{background:rgba(255,255,255,.2)}#vcm .vcmt.on{background:#fff;color:#000}#vcm small{opacity:.7;margin-top:4px}@keyframes vcp{70%{box-shadow:0 0 0 26px rgba(120,255,150,0)}100%{box-shadow:0 0 0 0 rgba(120,255,150,0)}}';document.head.appendChild(s)}
+function mk(){css();if($("vcm"))return;var d=document.createElement("div");d.id="vcm";d.hidden=true;d.innerHTML='<div class="vca" id="vca">F</div><h2 id="vcn"></h2><p id="vcs"></p><div class="vcr" id="vcr"></div><small id="vch"></small><audio id="vcau" autoplay playsinline></audio>';document.body.appendChild(d);au=$("vcau")}
+function show(name,st,btns,hint){mk();$("vcm").hidden=false;$("vcn").textContent=name||"";$("vca").textContent=(name||"F").trim().charAt(0).toUpperCase();$("vcs").textContent=st||"";$("vch").textContent=hint||"";$("vcr").innerHTML=btns.map(function(b){return'<button type="button" class="'+b[0]+'" data-vcb="'+b[1]+'" aria-label="'+b[2]+'">'+b[3]+'</button>'}).join("")}
+function hide(){var m=$("vcm");if(m)m.hidden=true}
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();setTimeout(function(){try{o.stop()}catch(e){}},350)}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+function ring(){stopRing();beep();rg=setInterval(beep,1600)}function stopRing(){if(rg){clearInterval(rg);rg=null}}
+function mic(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.reject(new Error("nomic"));return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+function mkpc(oid,cid,peer,stream){pc=new RTCPeerConnection(ice());stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});cur.stream=stream;
+ pc.ontrack=function(e){if(au){au.srcObject=e.streams[0];var p=au.play();if(p&&p.catch)p.catch(function(){})}};
+ pc.onicecandidate=function(e){if(e.candidate)C.db.collection("calls/"+oid+"/cand").add({cid:cid,by:C.role,c:JSON.stringify(e.candidate)}).catch(function(){})};
+ pc.oniceconnectionstatechange=function(){var s=pc&&pc.iceConnectionState;if(s==="connected"||s==="completed")live();if(s==="failed"){fin("Could not connect. Please use “Call the shop” instead.",true)}};
+ q=[];subs.push(C.db.collection("calls/"+oid+"/cand").where("by","==",peer).onSnapshot(function(s){s.docChanges().forEach(function(ch){if(ch.type!=="added")return;var d=ch.doc.data();if(d.cid!==cid)return;var c;try{c=JSON.parse(d.c)}catch(e){return}if(pc&&pc.remoteDescription)pc.addIceCandidate(c).catch(function(){});else q.push(c)})},function(){}))}
+function flush(){while(q.length&&pc)pc.addIceCandidate(q.shift()).catch(function(){})}
+function live(){if(tick)return;stopRing();clearTimeout(tmr);t0=Date.now();var nm=cur&&cur.name||"";show(nm,"Connected 00:00",[["vcmt"+(muted?" on":""),"mute","Mute","🎤"],["vcx","end","End call","📞"]],"Speak normally – your number is hidden");tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),e=$("vcs");if(e)e.textContent="Connected "+("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)},1000)}
+function fin(msg,quiet){var c=cur;cur=null;stopRing();clearTimeout(tmr);if(tick){clearInterval(tick);tick=null}subs.forEach(function(f){try{f()}catch(e){}});subs=[];
+ if(c&&c.stream)c.stream.getTracks().forEach(function(t){t.stop()});if(pc){try{pc.close()}catch(e){}pc=null}if(au)au.srcObject=null;
+ if(c&&!c.remoteEnd)C.db.doc("calls/"+c.oid).update({state:"ended",cid:c.cid}).catch(function(){});
+ if(c)C.db.collection("calls/"+c.oid+"/cand").where("by","==",C.role).get().then(function(s){s.forEach(function(d){d.ref.delete().catch(function(){})})}).catch(function(){});
+ muted=false;if(msg){show("",msg,[["vcx","close","Close","✕"]],"");setTimeout(hide,3500)}else hide()}
+/* start a call */
+function start(oid,name){if(!on()||cur)return;
+ if(!window.RTCPeerConnection){alert("Calling is not supported on this phone. Please use “Call the shop”.");return}
+ cur={oid:oid,cid:Date.now().toString(36),name:name,out:true};var c=cur;show(name,"Starting…",[["vcx","end","Cancel","📞"]],"");
+ mic().then(function(st){if(cur!==c){st.getTracks().forEach(function(t){t.stop()});return}
+  mkpc(oid,c.cid,C.role==="rider"?"cust":"rider",st);
+  return pc.createOffer().then(function(o){return pc.setLocalDescription(o).then(function(){return C.db.doc("calls/"+oid).set({cid:c.cid,from:C.role,fromName:C.name(),state:"ringing",offer:{type:o.type,sdp:o.sdp},ts:Date.now()})})}).then(function(){
+   show(name,"Ringing…",[["vcx","end","Cancel","📞"]],"Waiting for them to answer");
+   tmr=setTimeout(function(){if(cur===c&&!tick)fin("No answer. Please try again or use “Call the shop”.")},45000);
+   subs.push(C.db.doc("calls/"+oid).onSnapshot(function(s){var d=s.data();if(!d||d.cid!==c.cid||cur!==c)return;
+    if(d.state==="active"&&d.answer&&pc&&!pc.remoteDescription)pc.setRemoteDescription(d.answer).then(flush).catch(function(){});
+    if(d.state==="declined"){c.remoteEnd=1;fin("They are busy right now.")}
+    if(d.state==="ended"){c.remoteEnd=1;fin(tick?"Call ended":"")}},function(){}))})
+ }).catch(function(e){if(cur===c){cur=null;fin(e&&(e.name==="NotAllowedError"||e.message==="nomic")?"Please allow the microphone to make calls.":"Could not start the call. Please use “Call the shop”.")}})}
+/* incoming */
+function incoming(oid,d){if(cur)return;var from=d.fromName||(d.from==="rider"?"Delivery partner":"Customer");cur={oid:oid,cid:d.cid,name:from,offer:d.offer,out:false};var c=cur;show(from,"Incoming Freshora call…",[["vcx","decline","Decline","✕"],["vcg","accept","Answer","📞"]],"Order #"+oid);ring();
+ setTimeout(function(){if(cur===c&&!pc){c.remoteEnd=1;fin("")}},45000)}
+function accept(){var c=cur;if(!c||!c.offer)return;stopRing();show(c.name,"Connecting…",[["vcx","end","End","📞"]],"");
+ mic().then(function(st){if(cur!==c){st.getTracks().forEach(function(t){t.stop()});return}
+  mkpc(c.oid,c.cid,C.role==="rider"?"cust":"rider",st);
+  return pc.setRemoteDescription(c.offer).then(flush).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a).then(function(){return C.db.doc("calls/"+c.oid).update({state:"active",answer:{type:a.type,sdp:a.sdp}})})}).then(function(){
+   subs.push(C.db.doc("calls/"+c.oid).onSnapshot(function(s){var d=s.data();if(!d||d.cid!==c.cid||cur!==c)return;if(d.state==="ended"||d.state==="missed"){c.remoteEnd=1;fin(tick?"Call ended":"")}},function(){}));
+   tmr=setTimeout(function(){if(cur===c&&!tick)fin("Could not connect. Please use “Call the shop” instead.",true)},25000)})
+ }).catch(function(e){if(cur===c){c.remoteEnd=0;fin(e&&(e.name==="NotAllowedError"||e.message==="nomic")?"Please allow the microphone to answer calls.":"Could not answer the call.")}})}
+function decline(){var c=cur;if(!c)return;C.db.doc("calls/"+c.oid).update({state:"declined",cid:c.cid}).catch(function(){});c.remoteEnd=1;fin("")}
+/* watch orders for incoming calls */
+function watch(ids){if(!on())return;ids.forEach(function(oid){if(W[oid])return;W[oid]=C.db.doc("calls/"+oid).onSnapshot(function(s){var d=s.data();if(!d)return;
+  if(d.state==="ringing"&&d.from!==C.role&&Date.now()-(d.ts||0)<40000&&H[oid]!==d.cid){H[oid]=d.cid;incoming(oid,d)}
+  if((d.state==="ended"||d.state==="missed")&&cur&&!cur.out&&cur.oid===oid&&cur.cid===d.cid&&!pc){cur.remoteEnd=1;fin("")}},function(){W[oid]=0})});
+ Object.keys(W).forEach(function(k){if(ids.indexOf(k)<0&&W[k]&&typeof W[k]==="function"){W[k]();delete W[k]}})}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-vcb]");if(b){e.preventDefault();var a=b.getAttribute("data-vcb");if(a==="accept")accept();else if(a==="decline")decline();else if(a==="end")fin("");else if(a==="close")hide();else if(a==="mute"){muted=!muted;if(cur&&cur.stream)cur.stream.getAudioTracks().forEach(function(t){t.enabled=!muted});b.classList.toggle("on",muted)}return}
+ var s=e.target.closest&&e.target.closest("[data-vc]");if(s){e.preventDefault();e.stopPropagation();start(s.getAttribute("data-vc"),s.getAttribute("data-vn")||"Call")}},true);
+window.VC={init:function(c){C=c},start:start,watch:watch,on:on};
+})();
+
+try{VC.init({db:db,role:"cust",S:function(){return S},name:function(){return(user&&user.displayName)||"Customer"}});
+var vcw=function(){try{if(!user||!VC.on())return;var ids=JSON.parse(ls("ords")||"[]").slice(0,3);Object.keys(oMap).forEach(function(k){var o=oMap[k];if(o&&o.uid===user.uid&&["Packed","Out for delivery"].indexOf(o.status)>-1&&ids.indexOf(k)<0)ids.push(k)});VC.watch(ids)}catch(e){}};setInterval(vcw,6000);setTimeout(vcw,2500)}catch(e){}
 </script>
 </body></html>
