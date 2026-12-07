@@ -1473,7 +1473,7 @@ body.food .sbar{background:#fff!important}
 .fov{position:absolute;left:12px;bottom:10px;color:#fff;line-height:1.05}.fov b{display:block;font-size:21px;font-weight:800;letter-spacing:-.4px}.fov small{display:block;font-size:11.5px;font-weight:700;opacity:.92;margin-top:2px}
 .fht{position:absolute;right:9px;top:9px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.22);color:#fff;font-size:16px;display:grid;place-items:center;padding:0}.fht.on{color:#ff4d6a}
 .fcn{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:15.5px;font-weight:800;color:#13182e;line-height:1.2}.fcn b{min-width:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.vd{flex:none;width:14px;height:14px;border:1.5px solid #1b9c4d;border-radius:3px;display:grid;place-items:center}.vd:after{content:"";width:6px;height:6px;border-radius:50%;background:#1b9c4d}.vd.nv{border-color:#c62828}.vd.nv:after{background:#c62828}
+.fvd{flex:none;width:14px;height:14px;border:1.5px solid #1b9c4d;border-radius:3px;display:grid;place-items:center}.fvd:after{content:"";width:6px;height:6px;border-radius:50%;background:#1b9c4d}.fvd.nv{border-color:#c62828}.fvd.nv:after{background:#c62828}
 .fcm{margin-top:3px;font-size:13px;font-weight:700;color:#3b4259}.fcm .fs{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#1b9c4d;color:#fff;font-size:9px;margin-right:3px}
 .fcs{font-size:12.5px;color:#7a8195;margin-top:2px}
 .fcb{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}.fcb span{font-weight:800;font-size:15px}.fcb s{font-weight:500;color:#9aa0b3;font-size:12px;margin-left:5px}
@@ -1485,7 +1485,7 @@ body.food .sbar{background:#fff!important}
 function E(t){return(window.esc||String)(t)}
 function inr(n){return "₹"+(Math.round(Number(n)*100)/100)}
 function hasFood(){try{return items.some(function(i){return i.channel==="food"})||(S&&S.foodOn===true)}catch(e){return false}}
-try{if(ls("chan")==="food")chan="food"}catch(e){}
+window.hasFoodX=hasFood;try{if(ls("chan")==="food")chan="food"}catch(e){}
 chOf=function(i){var c=i&&i.channel;return c==="mall"?"mall":c==="food"?"food":"fresh"};
 window.FT=0;window.VEGON=false;try{window.VEGON=ls("veg")==="1"}catch(e){}
 var _ci=ci;ci=function(){var l=_ci.apply(this,arguments);if(chan==="food"&&window.VEGON)l=l.filter(function(i){return i.veg===true});return l};
@@ -1500,7 +1500,7 @@ var _cu=window.chanUi;window.chanUi=function(){if(chan==="food"&&!hasFood()){cha
 function plate(it,em){return it&&it.image?'<img alt="" src="'+E(it.image)+'">':em}
 function fcard(it){var q=qty[it.id]||0,o=offp(it),sv=it.mrp>it.price?Math.round(it.mrp-it.price):0,m=meas(it);
  var ov=o?'<b>'+o+'% OFF</b><small>UPTO '+inr(sv)+'</small>':'<b>'+inr(it.price)+'</b><small>'+E(it.unit?"per "+it.unit:"")+'</small>';
- var vd=it.veg===true?'<i class="vd"></i>':it.veg===false?'<i class="vd nv"></i>':'';
+ var vd=it.veg===true?'<i class="fvd"></i>':it.veg===false?'<i class="fvd nv"></i>':'';
  return '<div class="fcd"><div class="fci" data-pv="'+it.id+'">'+(it.image?'<img alt="" loading="lazy" src="'+E(it.image)+'">':E(it.emoji||"🍽️"))+'<i class="fsh"></i><div class="fov">'+ov+'</div><button type="button" class="fht'+(wish[it.id]?' on':'')+'" data-w="'+it.id+'" aria-label="Save">♥</button></div>'+
  '<div class="fcn">'+vd+'<b>'+E(it.name)+'</b></div><div class="fcm">'+(Number(it.rating)>0?'<span class="fs">★</span>'+E(it.rating)+' · ':'')+E(it.time||"15–25 mins")+'</div><div class="fcs">'+E(it.pack||it.category||"")+'</div>'+
  '<div class="fcb"><span>'+inr(it.price)+(o?'<s>'+inr(it.mrp)+'</s>':'')+'</span>'+(q?'<div class="st"><button data-m="'+it.id+'" aria-label="Remove">−</button><output>'+q+'</output><button data-a="'+it.id+'" aria-label="Add">+</button></div>':'<button class="add" data-a="'+it.id+'">ADD</button>')+'</div></div>'}
@@ -1528,4 +1528,30 @@ chanUi();try{all()}catch(e){}
 })();
 </script>
 
+<style id="smoothcss">
+section[data-v="done"].dn:not([hidden]){background:#031d05!important;overscroll-behavior:contain;transform:translateZ(0);contain:layout paint}
+section[data-v="done"].dn .bdg{filter:none!important;animation:bpop .8s cubic-bezier(.2,1.5,.4,1) both!important;box-shadow:none}
+section[data-v="done"].dn .glx,section[data-v="done"].dn .rcn *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+section[data-v="done"].dn .rcp{will-change:auto}
+html:has(section[data-v="done"].dn:not([hidden])),body:has(section[data-v="done"].dn:not([hidden])){overflow:hidden!important}
+.otab{display:flex;gap:8px;margin:12px 0 4px}.otab button{flex:1;white-space:nowrap;font-size:12.5px!important;padding:10px 2px!important;border:1px solid var(--ln);background:#fff;border-radius:999px;padding:10px 6px;font:800 13px inherit;color:#566}.otab button.on{background:#0f7a32;color:#fff;border-color:#0f7a32}.otab button[data-oc="food"].on{background:#e8530e;border-color:#e8530e}.otab button[data-oc="mall"].on{background:#7c4dff;border-color:#7c4dff}
+</style>
+<script id="smoothjs">
+(function(){
+window.__oc=window.__oc||"";
+function och(o){var f=0,m=0;(o.items||[]).forEach(function(x){var it=null;try{it=items.filter(function(i){return i.id===x.id})[0]}catch(e){}var c=(it&&it.channel)||x.channel;if(c==="food")f=1;else if(c==="mall")m=1});return f?"food":m?"mall":"fresh"}
+var _o=ordR;ordR=function(){_o.apply(this,arguments);try{var w=document.getElementById("ordw");if(!w||oSel)return;var cards=w.querySelectorAll(".ordc");if(!cards.length)return;
+ var cur=window.__oc||(typeof chan!=="undefined"?chan:"fresh"),cnt={fresh:0,food:0,mall:0};
+ [].forEach.call(cards,function(c){var o=oMap[c.getAttribute("data-od")];c.__ch=o?och(o):"fresh";cnt[c.__ch]++});
+ var hasF=cnt.food>0||(typeof hasFoodX==="function"&&hasFoodX());
+ if(!cnt[cur]&&(cnt.fresh||cnt.food||cnt.mall)&&!window.__ocu){cur=cnt.fresh?"fresh":cnt.food?"food":"mall"}
+ [].forEach.call(cards,function(c){c.hidden=c.__ch!==cur;c.style.display=c.__ch!==cur?"none":""});
+ var t=document.createElement("div");t.className="otab";
+ t.innerHTML='<button data-oc="fresh" class="'+(cur==="fresh"?"on":"")+'">🥬 Fresh ('+cnt.fresh+')</button>'+(hasF?'<button data-oc="food" class="'+(cur==="food"?"on":"")+'">🍔 Food ('+cnt.food+')</button>':'')+'<button data-oc="mall" class="'+(cur==="mall"?"on":"")+'">🛍️ Mall ('+cnt.mall+')</button>';
+ cards[0].parentNode.insertBefore(t,cards[0]);
+ if(!cnt[cur]){var e=document.createElement("div");e.className="bx center";e.innerHTML='<b>No '+cur+' orders yet</b>';cards[0].parentNode.appendChild(e)}
+}catch(e){}};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-oc]");if(!b)return;e.preventDefault();e.stopPropagation();window.__oc=b.getAttribute("data-oc");window.__ocu=1;ordR()},true);
+})();
+</script>
 </body></html>
