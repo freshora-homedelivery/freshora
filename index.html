@@ -1697,7 +1697,7 @@ try{all()}catch(e){}
 .sx .sp2>div:nth-child(2){animation-delay:.08s}.sx .sp2>div:nth-child(3){animation-delay:.16s}.sx .sp2>div:nth-child(4){animation-delay:.24s}
 @keyframes skf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .sx .sl{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 4px;font-weight:800;font-size:13px;color:#6b7c70}.sx .sl i{width:7px;height:7px;border-radius:50%;background:#1b9c4d;animation:skd 1s ease-in-out infinite}.sx .sl i:nth-child(2){animation-delay:.15s}.sx .sl i:nth-child(3){animation-delay:.3s}@keyframes skd{50%{transform:translateY(-6px);opacity:.4}}
-#hp>*{animation:skin .45s ease-out both}#hp>*:nth-child(2){animation-delay:.06s}#hp>*:nth-child(3){animation-delay:.12s}#hp>*:nth-child(n+4){animation-delay:.18s}@keyframes skin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+body.skin1 #hp>*{animation:skin .45s ease-out both}body.skin1 #hp>*:nth-child(2){animation-delay:.06s}body.skin1 #hp>*:nth-child(3){animation-delay:.12s}body.skin1 #hp>*:nth-child(n+4){animation-delay:.18s}@keyframes skin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #hp>.sx{animation:none}
 </style>
 <script id="skeljs">
@@ -1706,7 +1706,8 @@ window.skelH=function(){var c='',p='';for(var i=0;i<8;i++)c+='<div><i></i><s></s
 return'<div class="sx"><div class="sb"></div><div class="sht"></div><div class="sc">'+c+'</div><div class="sht" style="margin-top:20px"></div><div class="sp2">'+p+'</div><div class="sl"><i></i><i></i><i></i><span>Getting fresh items ready…</span></div></div>'};
 </script>
 <style id="hsrcss">#hsr{padding:0 4px 90px}#hsh{font-size:14px;color:#667;margin:10px 4px 6px}#hsr.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}</style>
-<script id="navjs">(function(){
+<script id="navjs">(function(){try{var L0=document.getElementById("lg");if(L0&&!L0.hidden&&typeof ls==="function"&&!ls("wel_cfg")){var st=document.createElement("style");st.textContent="#lg.lgw .lgc{visibility:hidden}";document.head.appendChild(st);L0.classList.add("lgw");var un=function(){L0.classList.remove("lgw")};setTimeout(un,3500);var ow=window.applyWel;if(typeof ow==="function")window.applyWel=function(){var r=ow.apply(this,arguments);un();return r}}}catch(e){}
+document.body.classList.add("skin1");setTimeout(function(){document.body.classList.remove("skin1")},1300);
 var SC={},PV="home",HQ="";
 window.__sv=function(){try{PV=view;SC[view]=window.pageYOffset||document.documentElement.scrollTop||0}catch(e){}};
 window.__rs=function(v){var y=(PV==="product"&&SC[v])||0;if(!y){window.scrollTo(0,0);return}
