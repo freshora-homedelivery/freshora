@@ -1803,4 +1803,48 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 function mark(){var k=(typeof chan!=="undefined"&&chan)||"fresh";document.body.classList.toggle("cl",cl(k))}
 var h0=window.homeR;window.homeR=function(){h0&&h0.apply(this,arguments);try{var k=chan||"fresh",hp=document.getElementById("hp");if(cl(k)&&hp&&!hp.querySelector(".clx"))hp.insertAdjacentHTML("afterbegin",'<div class="clx">\uD83D\uDD34 '+msg(k)+'</div>');mark()}catch(e){}};
 setInterval(mark,1500)})()</script>
+<style>
+#spw{position:fixed;inset:0;z-index:100000;background:radial-gradient(circle at 50% 30%,#c4161c,#7a0000 70%);color:#fff;overflow:auto;display:none;text-align:center;padding:18px 14px 30px}
+#spw.on{display:block}#spw .x{position:absolute;right:14px;top:12px;background:#fff3;border:0;color:#fff;font-size:22px;width:38px;height:38px;border-radius:50%}
+#spw h1{margin:34px 0 0;font-size:34px;line-height:1.05;font-weight:900}#spw h1 b{display:block;color:#ffd9a0}
+#spw p{margin:10px 0 0;font-size:14px;opacity:.9}
+#spwr{position:relative;width:min(88vw,360px);margin:22px auto 0}
+#spwr svg{width:100%;display:block}#spwd{transition:transform 5.2s cubic-bezier(.12,.72,.08,1);transform-origin:50% 50%}
+#spgo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 40% 30%,#ffe3b3,#f5a53a);color:#b30000;font-weight:900;font-size:22px;box-shadow:0 4px 14px #0006,inset 0 0 0 4px #fff6}
+#spgo:disabled{filter:grayscale(.4);opacity:.8}
+#spptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #ffd9a0;filter:drop-shadow(0 2px 3px #0008);z-index:2}
+#spres{margin:18px auto 0;max-width:340px;background:#fff;color:#7a0000;border-radius:18px;padding:16px;display:none;font-weight:800}#spres small{display:block;color:#555;font-weight:600;margin-top:6px}
+.spinv{margin:12px 0 0;background:linear-gradient(120deg,#c4161c,#ff6a13);color:#fff;border-radius:16px;padding:14px;text-align:center;font-weight:800}.spinv button{margin-top:8px;background:#fff;color:#c4161c;border:0;border-radius:20px;padding:9px 20px;font-weight:900}
+</style>
+<div id="spw"><button class="x" type="button" id="spx" aria-label="Close">&times;</button><h1>Spin Your<b>Lucky Wheel</b></h1><p id="spsub">Thank you for your order. Tap GO to win a prize!</p><div id="spwr"><div id="spptr"></div><div id="spwd"></div><button id="spgo" type="button">GO</button></div><div id="spres"></div></div>
+<script>(function(){
+function E(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var W=null,busy=false;
+function prizes(){return(S&&S.spinPrizes)||[]}
+function wheel(P){var n=P.length,sg=360/n,R=200,C=210,h='<svg viewBox="0 0 420 420"><defs><radialGradient id="spg" cx=".4" cy=".3"><stop offset="0" stop-color="#ffe3b3"/><stop offset="1" stop-color="#f5a53a"/></radialGradient></defs><circle cx="210" cy="210" r="208" fill="#ffb860"/><circle cx="210" cy="210" r="198" fill="#a40d0d"/>';
+for(var i=0;i<8*3;i++){var a=i*15*Math.PI/180;h+='<circle cx="'+(210+190*Math.sin(a)).toFixed(1)+'" cy="'+(210-190*Math.cos(a)).toFixed(1)+'" r="3" fill="#ffe3b3"/>'}
+for(var k=0;k<n;k++){var a0=(k*sg-90)*Math.PI/180,a1=((k+1)*sg-90)*Math.PI/180,r=176,x0=210+r*Math.cos(a0),y0=210+r*Math.sin(a0),x1=210+r*Math.cos(a1),y1=210+r*Math.sin(a1);
+h+='<path d="M210 210 L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r+' '+r+' 0 '+(sg>180?1:0)+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+(k%2?"#ffd9b0":"#c4161c")+'" stroke="#fff3" stroke-width="1.5"/>';
+var mid=(k+.5)*sg,lab=String(P[k].label||"");var l1=lab,l2="";if(lab.length>13){var sp=lab.lastIndexOf(" ",13);if(sp<3)sp=13;l1=lab.slice(0,sp);l2=lab.slice(sp).trim().slice(0,16)}
+h+='<g transform="rotate('+mid+' 210 210)"><text x="210" y="'+(l2?62:70)+'" text-anchor="middle" font-size="'+(n>6?15:17)+'" font-weight="800" font-family="system-ui,Arial" fill="'+(k%2?"#8a0d0d":"#fff")+'">'+E(l1)+'</text>'+(l2?'<text x="210" y="82" text-anchor="middle" font-size="'+(n>6?15:17)+'" font-weight="800" font-family="system-ui,Arial" fill="'+(k%2?"#8a0d0d":"#fff")+'">'+E(l2)+'</text>':'')+'<text x="210" y="'+(l2?118:110)+'" text-anchor="middle" font-size="30">'+(P[k].type==="wallet"?"\uD83D\uDCB0":P[k].type==="gift"?"\uD83C\uDF81":"\uD83D\uDE4F")+'</text></g>'}
+return h+'<circle cx="210" cy="210" r="40" fill="#ffd9a0"/></svg>'}
+function pick(P){var t=0;P.forEach(function(p){t+=Math.max(0,Number(p.weight)||0)});var r=Math.random()*t,a=0;for(var i=0;i<P.length;i++){a+=Math.max(0,Number(P[i].weight)||0);if(r<a)return i}return 0}
+function show(msg){var r=document.getElementById("spres");r.style.display="block";r.innerHTML=msg}
+function open(tid){W=tid;busy=false;var P=prizes();if(P.length<2)return;document.getElementById("spwd").innerHTML=wheel(P);var d=document.getElementById("spwd");d.style.transition="none";d.style.transform="rotate(0deg)";document.getElementById("spres").style.display="none";document.getElementById("spgo").disabled=false;document.getElementById("spw").classList.add("on");
+ try{db.collection("spins").doc(tid).get().then(function(x){if(x.exists){var w=x.data();document.getElementById("spgo").disabled=true;document.getElementById("spsub").textContent="You already used this spin.";show("You won: "+E(w.label)+"<small>"+(w.status==="credited"?"Added to your wallet.":"We will add it soon.")+"</small>")}})}catch(e){}}
+function result(w,P){var t=w.type==="wallet"?"Your \u20B9"+w.value+" wallet cash will be added soon. Check your Wallet.":w.type==="gift"?"We will give you this with your next order. Show this screen if asked.":"Thanks for playing!";show((w.type==="none"?"\uD83D\uDE4F ":"\uD83C\uDF89 You won ")+E(w.label)+"<small>"+t+"</small>")}
+function spin(){if(busy||!W)return;var P=prizes();if(P.length<2)return;if(!window.user||!user.uid){show("Please log in to spin.");return}busy=true;document.getElementById("spgo").disabled=true;
+ var i=pick(P),pz=P[i],w={uid:user.uid,orderId:W,idx:i,label:pz.label,type:pz.type,value:Number(pz.value)||0,status:"won",name:ls("nm")||"",phone:ls("ph")||"",at:window.firebase?firebase.firestore.FieldValue.serverTimestamp():Date.now()};
+ var run=function(){var n=P.length,sg=360/n,jit=(Math.random()-.5)*sg*.6,deg=360*6+(360-((i+.5)*sg+jit));var d=document.getElementById("spwd");d.style.transition="transform 5.2s cubic-bezier(.12,.72,.08,1)";d.style.transform="rotate("+deg+"deg)";setTimeout(function(){result(w,P);ls("spin","");try{window.__spinChk&&window.__spinChk()}catch(e){}},5400)};
+ if(window.DEMO){run();return}
+ db.collection("spins").doc(W).set(w).then(run).catch(function(){busy=false;document.getElementById("spgo").disabled=false;show("Could not spin now. This order may have already used its spin.")})}
+document.getElementById("spgo").onclick=spin;document.getElementById("spx").onclick=function(){document.getElementById("spw").classList.remove("on")};
+window.__spinOpen=open;
+function elig(c,cnt){return S&&S.spinOn&&P2().length>=2&&c.t>=(Number(S.spinMin)||0)&&cnt>=(Number(S.spinItems)||0)&&window.user&&user.uid}
+function P2(){return prizes()}
+var f0=window.finish;window.finish=function(c,pay,pid,paidNow){var cnt=0;try{Object.keys(qty).forEach(function(k){cnt+=qty[k]||0})}catch(e){}var ok=false;try{ok=elig(c,cnt)}catch(e){}var tid=ls("last");f0.apply(this,arguments);
+ if(ok&&tid){ls("spin",tid);inv(tid)}};
+function inv(tid){var d=document.getElementById("dS");if(!d||d.querySelector(".spinv"))return;d.insertAdjacentHTML("beforeend",'<div class="spinv">\uD83C\uDF81 You earned a free spin!<br><button type="button" id="spinb">Spin now</button></div>');document.getElementById("spinb").onclick=function(){open(tid)}}
+window.__spinChk=function(){var b=document.querySelector(".spinv");if(b)b.remove()};
+})()</script>
 </body></html>
