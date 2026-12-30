@@ -39,7 +39,7 @@ main{padding:14px 16px}
 h2.sec{font-size:17px;margin:18px 2px 8px}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#1c1b17;color:#fff;padding:11px 18px;border-radius:20px;font-weight:800;z-index:30;font-size:14px}
 </style></head><body>
-<div id="lg" class="lg"><div class="logo">🛵</div><h1>Freshora Rider</h1><p class="mu" style="text-align:center;margin:0 0 18px">Log in with the email and password your shop gave you.</p><input class="in" id="em" type="email" placeholder="Email" autocomplete="username"><input class="in" id="pw" type="password" placeholder="Password" autocomplete="current-password"><div class="er" id="er"></div><button class="btn p big" id="in">Log in</button></div>
+<div id="lg" class="lg"><div class="logo">🛵</div><h1>Freshora Rider</h1><p class="mu" style="text-align:center;margin:0 0 18px">Log in with the email and password your shop gave you.</p><input class="in" id="em" type="email" placeholder="Email" autocomplete="username"><input class="in" id="pw" type="password" placeholder="Password" autocomplete="current-password"><div class="er" id="er"></div><button class="btn p big" id="in">Log in</button><p style="text-align:center;margin:14px 0 0"><a href="#" id="fp" style="color:inherit;font-weight:700">Forgot password?</a></p></div>
 
 <div id="ap" hidden>
 <div class="top"><div class="av">🛵</div><div><h1 id="hn">Rider</h1><small id="hs">Ready for deliveries</small></div><button class="duty" id="duty"><i></i><span>Off duty</span></button></div>
@@ -66,6 +66,8 @@ function active(){return O.filter(function(o){return vis(o)&&["New","Packed","Ou
 function done(){return O.filter(function(o){return o.status==="Delivered"}).sort(function(a,b){return(ts(b,"deliveredAt")||ts(b,"updatedAt"))-(ts(a,"deliveredAt")||ts(a,"updatedAt"))})}
 
 /* login */
+function __fp(RAu,emId,erId){var e=(document.getElementById(emId).value||"").trim(),m=document.getElementById(erId);if(!e){m.textContent="Type your email first, then tap Forgot password";return}RAu.sendPasswordResetEmail(e).then(function(){m.style.color="#0b6a35";m.textContent="Reset link sent to "+e+". Check your inbox and spam folder."}).catch(function(){m.style.color="";m.textContent="Could not send. Check the email address."})}
+$("fp").onclick=function(e){e.preventDefault();__fp(RA.auth(),"em","er")};
 $("in").onclick=function(){$("er").textContent="";RA.auth().signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(function(){$("er").textContent="Wrong email or password"})};
 $("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("in").click()});
 function stop(){UN.forEach(function(f){f()});UN=[];if(W!==null){navigator.geolocation.clearWatch(W);W=null}}
@@ -92,7 +94,7 @@ function card(o){var c=owes(o),it=(o.items||[]).map(function(x){return E(x.name)
  return '<div class="g"><div class="row"><span class="id">#'+E(o.id)+'</span>'+chip(o.status)+'</div><div class="mu">'+E(fmt(ts(o,"createdAt")))+' · '+E(o.zone||"")+'</div>'
  +'<div class="nm">'+E(o.name)+'</div><p class="ad">📍 '+E(o.address)+'</p><div class="mu">'+E(it)+'</div>'
  +(c?'<div class="cash"><span>💵 Collect cash</span><span style="font-size:22px">₹'+E(c)+'</span></div>':'<div class="paidb">✅ '+(o.paid?'Paid online':E(o.payment||"Paid"))+' · nothing to collect</div>')
- +'<div class="acts">'+((window.VC&&VC.on()&&o.uid)?'<button class="btn" data-vc="'+E(o.id)+'" data-vn="'+E(o.name||"Customer")+'">📞 Call customer</button>':'<a class="btn" href="tel:'+E(callNum(o))+'">📞 Call</a>')+''+(o.lat!=null?'<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lng+'">🧭 Navigate</a>':'')+'</div><div class="acts">'+go+'</div></div>'}
+ +'<div class="acts">'+((window.VC&&VC.on()&&o.uid)?'<button class="btn" data-vc="'+E(o.id)+'" data-vn="'+E(o.name||"Customer")+'">📞 Call customer</button>':'<a class="btn" href="tel:'+E(callNum(o))+'">📞 Call</a>')+''+(o.lat!=null?'<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lng+'">🧭 Navigate</a>'+'<a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+o.lat+'&mlon='+o.lng+'#map=18/'+o.lat+'/'+o.lng+'">🗺️ Map</a>':'')+'</div><div class="acts">'+go+'</div></div>'}
 function viewO(){var a=active();$("ob").hidden=!a.length;$("ob").textContent=a.length;
  if(ME===false)return '<div class="empty"><div>🔒</div>Your rider account is not set up yet.<br>Please ask the shop owner.</div>';
  if(ME&&ME.active===false)return '<div class="empty"><div>⛔</div>Your account is paused.<br>Please contact the shop.</div>';

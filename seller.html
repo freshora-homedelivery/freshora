@@ -14,7 +14,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--s);display:flex;bord
 .lg{max-width:380px;margin:12vh auto;padding:20px}.pi{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--c)}
 .ban{background:#d4145a;color:#fff;padding:12px;border-radius:12px;font-weight:800;margin:10px 0;display:none}
 </style></head><body>
-<div id="login" class="lg"><h1>🏪 Freshora Seller</h1><p class="mu">Log in with the email and password you used to register.</p><label>Email</label><input id="em" type="email" autocapitalize="off"><label>Password</label><input id="pw" type="password"><div class="msg" id="er"></div><button class="b" style="width:100%;margin-top:8px" id="in">Log in</button><p class="mu" style="text-align:center;margin-top:16px">New here? <a href="register.html">Register your shop</a></p></div>
+<div id="login" class="lg"><h1>🏪 Freshora Seller</h1><p class="mu">Log in with the email and password you used to register.</p><label>Email</label><input id="em" type="email" autocapitalize="off"><label>Password</label><input id="pw" type="password"><div class="msg" id="er"></div><button class="b" style="width:100%;margin-top:8px" id="in">Log in</button><p style="text-align:center;margin:12px 0 0"><a href="#" id="fp">Forgot password?</a></p><p class="mu" style="text-align:center;margin-top:16px">New here? <a href="register.html">Register your shop</a></p></div>
 <div id="app" hidden><header><h1 id="ttl">Seller</h1><button class="b2" id="out">Log out</button></header><div class="ban" id="ban"></div><main id="v"></main><nav id="nv"><button data-t="o" class="on"><span>📦</span>Orders</button><button data-t="p"><span>🛍️</span>Products</button><button data-t="e"><span>💰</span>Earnings</button><button data-t="f"><span>👤</span>Profile</button></nav></div><div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -29,6 +29,8 @@ function beep(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()
 db.doc("settings/main").get().then(function(d){S=d.data()||{}}).catch(function(){});
 db.collection("categories").orderBy("order").get().then(function(q){CATS=q.docs.map(function(d){return d.data().name}).filter(Boolean)}).catch(function(){});
 $("in").onclick=function(){$("er").textContent="";A.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(function(){$("er").textContent="Wrong email or password"})};
+function __fp(auth,emId,erId){var e=(document.getElementById(emId).value||"").trim(),m=document.getElementById(erId);if(!e){m.textContent="Type your email first, then tap Forgot password";return}auth.sendPasswordResetEmail(e).then(function(){m.style.color="#0b6a35";m.textContent="Reset link sent to "+e+". Check your inbox and spam folder."}).catch(function(){m.style.color="";m.textContent="Could not send. Check the email address."})}
+$("fp").onclick=function(e){e.preventDefault();__fp(A,"em","er")};
 $("out").onclick=function(){A.signOut()};
 A.onAuthStateChanged(function(u){un.forEach(function(f){f()});un=[];$("login").hidden=!!u;$("app").hidden=!u;if(!u)return;
 db.doc("partners/"+u.uid).get().then(function(d){P=d.exists?Object.assign({id:u.uid},d.data()):null;if(!P||P.kind!=="shop"){$("v").innerHTML='<div class="card"><p>This login is not a shop account. <a href="register.html">Register your shop</a>.</p></div>';return}

@@ -339,7 +339,7 @@ $("wm").dataset.id=id;$("wm").dataset.mode=mode||"";$("wrm").hidden=mode==="dq";
 function wval(){return(Number($("wk").value)||0)*1000+(Number($("wg").value)||0)}
 function wprev(){var it=itm($("wm").dataset.id),q=wval();$("wp").textContent=q>0?fq(it,q)+" = ₹"+amt(it,q):""}
 function offp(it){return it.mrp>it.price?Math.round(100-it.price*100/it.mrp):0}
-function card(it){var q=qty[it.id]||0,o=offp(it),m=meas(it);return '<div class="pc'+(it.mega?' mgc':'')+'"><div class="pi" data-pv="'+it.id+'">'+(o?'<b class="off">'+o+'% OFF</b>':'')+(window.isAd&&isAd(it)?'<i class="adb">Ad</i>':'')+img(it)+'</div><div class="eb">⚡ '+dnm()+'</div><div class="nr" data-pv="'+it.id+'"><b>'+esc(it.name)+'</b></div><div class="mu">per '+esc(it.unit)+(window.rvBadge?rvBadge(it.id):'')+'</div><div class="pf"><span class="pp">'+(it.mega&&window.mgn?mgn(it):'₹'+esc(it.price))+(o?'<s>₹'+esc(it.mrp)+'</s>':'')+'</span>'+(q?'<div class="st"><button data-m="'+it.id+'" aria-label="Remove">−</button>'+(m?'<button class="wl" data-wt="'+it.id+'">'+fq(it,q)+'</button>':'<output>'+q+'</output>')+'<button data-a="'+it.id+'" aria-label="Add">+</button></div>':'<button class="add" data-a="'+it.id+'">ADD'+(m?' '+fq(it,stepOf(it)):'')+'</button>')+'</div>'+(it.mega&&window.mgb?mgb(it):'')+'</div>'}
+window.__card=function(x){return card(x)};window.__items=function(){return items};function card(it){var q=qty[it.id]||0,o=offp(it),m=meas(it);return '<div class="pc'+(it.mega?' mgc':'')+'"><div class="pi" data-pv="'+it.id+'">'+(o?'<b class="off">'+o+'% OFF</b>':'')+(window.isAd&&isAd(it)?'<i class="adb">Ad</i>':'')+img(it)+'</div><div class="eb">⚡ '+dnm()+'</div><div class="nr" data-pv="'+it.id+'"><b>'+esc(it.name)+'</b></div><div class="mu">per '+esc(it.unit)+(window.rvBadge?rvBadge(it.id):'')+'</div><div class="pf"><span class="pp">'+(it.mega&&window.mgn?mgn(it):'₹'+esc(it.price))+(o?'<s>₹'+esc(it.mrp)+'</s>':'')+'</span>'+(q?'<div class="st"><button data-m="'+it.id+'" aria-label="Remove">−</button>'+(m?'<button class="wl" data-wt="'+it.id+'">'+fq(it,q)+'</button>':'<output>'+q+'</output>')+'<button data-a="'+it.id+'" aria-label="Add">+</button></div>':'<button class="add" data-a="'+it.id+'">ADD'+(m?' '+fq(it,stepOf(it)):'')+'</button>')+'</div>'+(it.mega&&window.mgb?mgb(it):'')+'</div>'}
 function put(el,l,msg){$(el).innerHTML=l.map(card).join("")||'<p class="mu">'+(msg||"Nothing here yet.")+'</p>'}
 function calc(){var sub=0,n=0,l=[];items.forEach(function(it){var q=qty[it.id]||0;if(q){var a=amt(it,q);sub+=a;n+=meas(it)?1:q;l.push({id:it.id,name:it.name,emoji:it.emoji||"",unit:it.unit,qty:meas(it)?q/1000:q,label:fq(it,q),amt:a,price:it.price,mrp:it.mrp||0})}});
 var far=zone==="far",d=!n?0:far?(dist!=null?Math.round(Number(S.nearFee||0)+(S.perKm||13)*Math.ceil(Math.max(dist-(S.freeKm||3),0.01))):S.farFee):(sub>=S.freeAbove?0:S.nearFee),disc=0;if(coupon&&n&&sub>=(coupon.minOrder||0)){disc=coupon.type==="percent"?Math.round(sub*coupon.value/100):coupon.value;if(coupon.maxDiscount)disc=Math.min(disc,coupon.maxDiscount);disc=Math.min(disc,sub)}
@@ -818,7 +818,7 @@ function opts(l,k){var s={},o=[];l.forEach(function(i){var v=i[k];if(v&&!s[lc(v)
 function scard(it){var q=qty[it.id]||0,o=offp(it),m=meas(it),g=it._vn>1,nm=g?(it.gname||it.name):it.name,pr=g?(it._vmin===it._vmax?"₹"+it._vmin:"from ₹"+it._vmin):"₹"+it.price;
  var rv=window.rvAvg&&rvAvg(it.id),rt=rv?'<span class="rvb">★ '+rv.a.toFixed(1)+' <small>('+rv.n+')</small></span> · ':"";
  var btn=g?'<button class="add" data-pv="'+it.id+'">CHOOSE</button>':(q?'<div class="st"><button data-m="'+it.id+'" aria-label="Remove">−</button>'+(m?'<button class="wl" data-wt="'+it.id+'">'+fq(it,q)+'</button>':'<output>'+q+'</output>')+'<button data-a="'+it.id+'" aria-label="Add">+</button></div>':'<button class="add" data-a="'+it.id+'">ADD'+(m?' '+fq(it,stepOf(it)):'')+'</button>');
- return '<div class="pc sc"><div class="pi" data-pv="'+it.id+'">'+(o&&!g?'<b class="off">'+o+'% OFF</b>':'')+(window.isAd&&isAd(it)?'<i class="adb">Ad</i>':'')+img(it)+'<button class="hrt'+(wish[it.id]?' on':'')+'" data-w="'+it.id+'" aria-label="Save">♥</button></div><div class="nm" data-pv="'+it.id+'">'+esc(nm)+'</div><div class="mu">'+rt+(g?it._vn+' options':(o&&it.mrp>it.price?'<s>₹'+esc(it.mrp)+'</s> · ':'')+'per '+esc(it.unit))+'</div><div class="pr3"><b>'+pr+'</b>'+(!g&&o&&it.mrp>it.price?'<s>₹'+esc(it.mrp)+'</s>':'')+'</div>'+btn+'</div>'}
+ return '<div class="pc sc"><div class="pi" data-pv="'+it.id+'">'+(o&&!g?'<b class="off">'+o+'% OFF</b>':'')+(window.isAd&&isAd(it)?'<i class="adb">Ad</i>':'')+img(it)+'<button class="hrt'+(wish[it.id]?' on':'')+'" data-w="'+it.id+'" aria-label="Save">♥</button></div><div class="nm" data-pv="'+it.id+'">'+esc(nm)+'</div><div class="mu">'+rt+(g?it._vn+' options':'per '+esc(it.unit))+'</div><div class="pr3"><b>'+pr+'</b>'+(!g&&o&&it.mrp>it.price?'<s>₹'+esc(it.mrp)+'</s>':'')+'</div>'+btn+'</div>'}
 function paint(){var base=baseList(),o1=opts(base,"vlabel"),o2=opts(base,"vlabel2"),n1="Option",n2="Size";base.forEach(function(i){if(i.vt1&&n1==="Option")n1=i.vt1;if(i.vt2&&n2==="Size")n2=i.vt2});
  if(FL.o1&&!o1.some(function(x){return lc(x)===lc(FL.o1)}))FL.o1="";if(FL.o2&&!o2.some(function(x){return lc(x)===lc(FL.o2)}))FL.o2="";var act=0;["price","rating","o1","o2"].forEach(function(k){if(FL[k])act++});
  var fb=document.getElementById("fbar");if(!fb){var ctl=document.querySelector("[data-v=all] .ctl");if(!ctl)return;fb=document.createElement("div");fb.id="fbar";ctl.insertAdjacentElement("afterend",fb);fb.addEventListener("change",function(e){var t=e.target;if(t.id==="so")return;var k=t.getAttribute("data-f");if(k){FL[k]=t.value;all()}});fb.addEventListener("click",function(e){var t=e.target.closest("[data-fx]");if(t){FL={price:"",rating:"",o1:"",o2:""};all()}})}
@@ -2081,4 +2081,166 @@ body{background:#F6F8F3}
 main{padding-bottom:110px}
 .ft{padding-bottom:110px}
 </style>
+<style id="ui3css">
+/* Figma home header: green curved block, location row, search, white segment card */
+.yh{position:relative;z-index:0;display:flex;flex-direction:column;padding-top:6px}
+.yh::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-12px;bottom:34px;background:linear-gradient(160deg,#0F8A43,#0B6E38);border-radius:0 0 30px 30px}
+.yh .hr1{order:1;margin-bottom:14px}
+.yh .sbar{order:2;margin:0 0 14px!important;background:#fff!important;border:0!important;border-radius:26px!important;box-shadow:0 8px 20px rgba(0,0,0,.12)!important}
+.yh .chs{order:3;margin:0!important;background:#fff!important;border-radius:22px!important;padding:6px!important;box-shadow:0 6px 16px rgba(11,110,56,.14);gap:4px!important}
+.yh .chs button{color:#15231A!important}
+.yh .chs button .ci{display:inline-block}
+.yh .chs button{border-radius:16px!important;border:0!important;background:transparent!important;box-shadow:none!important;font-family:"Fira Sans",system-ui,sans-serif;font-weight:700}
+.yh .chs button.on{background:#E3F4EA!important;color:#0B6E38!important;border:0!important;box-shadow:none!important}
+.yh .hg b{color:#fff!important;font-family:"Fira Sans",system-ui,sans-serif;font-weight:800;font-size:19px}
+.yh .hg small{color:#BFE8CF!important;font-weight:600}
+.yh .av{background:#fff!important;color:#0B6E38!important}
+.yh .circ{background:#0F8A43!important;border:0!important;color:#fff}
+.tt2,.hb h2{font-family:"Fira Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.2px}
+.hb .bst{border:0!important;box-shadow:0 6px 16px rgba(11,110,56,.1)}
+.pc .nr b:last-child,.cart-price,#cl b{font-family:"Fira Sans",system-ui,sans-serif;font-weight:900}
+.pc .nr b:last-child{color:#0B6E38}
+.ph h1{font-family:"Fira Sans",system-ui,sans-serif}
+</style>
+<style id="ui4css">
+/* ---- Figma: product card (image, name, unit, price left, small ADD right) ---- */
+.pc.sc{display:grid!important;grid-template-columns:1fr auto;column-gap:8px;align-content:start;padding:10px!important;border-radius:20px!important;border:0!important;box-shadow:0 6px 16px rgba(0,0,0,.07)!important}
+.pc.sc>.pi,.pc.sc>.nm,.pc.sc>.mu{grid-column:1/-1}
+.pc.sc>.pi{border-radius:14px!important;background:#F1F6EF!important}
+.pc.sc>.nm{font-weight:600!important;font-size:14px;margin:8px 0 0}
+.pc.sc>.mu{font-size:12px;color:#66766C;margin:2px 0 8px!important}
+.pc.sc>.pr3{grid-column:1;display:flex;flex-direction:column;align-items:flex-start;gap:0;align-self:end;line-height:1.1}
+.pc.sc>.pr3 b{font-family:"Fira Sans",system-ui,sans-serif;font-weight:900;font-size:18px;color:#0B6E38}
+.pc.sc>.pr3 s{font-size:12px;color:#98A39D}
+.pc.sc>.add,.pc.sc>.st,.pc.sc>button:last-child{grid-column:2;align-self:end;margin:0!important}
+.pc.sc>.add{width:auto!important;height:36px;padding:0 20px!important;border-radius:12px!important;background:#fff!important;border:1.5px solid #0F8A43!important;color:#0F8A43!important;box-shadow:none!important}
+.pc.sc>.add:not([data-pv]){font-size:0!important}
+.pc.sc>.add:not([data-pv])::before{content:"ADD";font-size:13px;font-weight:700}
+.pc.sc>.st{width:100px!important;height:36px;padding:0!important;border-radius:12px!important;background:#0F8A43!important}
+.pc.sc>.st button{width:30px!important;height:36px!important;flex:0 0 30px!important}
+.pc.sc>.st .wl,.pc.sc>.st output{font-size:12px!important}
+/* ---- Figma: header on every inner page ---- */
+.ph{padding-bottom:12px!important}
+.ph h1{text-align:left!important;padding-right:0!important;font-family:"Fira Sans",system-ui,sans-serif;font-weight:900!important;font-size:24px!important}
+.ph .bk,.bk{background:#E3F4EA!important;color:#0B6E38!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* ---- Figma: category page = horizontal chips, 2-column grid ---- */
+.cw{display:block!important;margin:0!important}
+.cw #cr{display:none!important}
+.cw #chips{display:flex!important;gap:8px!important;padding:2px 0 10px!important}
+.cw #chips .ct{width:auto!important;flex-direction:row!important;padding:8px 18px!important;border-radius:20px!important;background:#fff!important;border:1.5px solid #E6EDE7!important;box-shadow:none!important;color:#15231A!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cw #chips .ct span{display:none!important}
+.cw #chips .ct em{font-size:13px!important;font-weight:600!important;max-width:none!important}
+.cw #chips .ct.on{background:#0F8A43!important;border-color:#0F8A43!important}
+.cw #chips .ct.on em{color:#fff!important}
+.cw #al{padding-bottom:150px!important;gap:10px!important}
+#fbar button,#fbar select{border-radius:20px!important;border:1.5px solid #E6EDE7!important;background:#fff!important;font-weight:600}
+/* ---- Figma: product page ---- */
+.pgi{background:#E3F4EA!important;min-height:340px}
+.bk2{box-shadow:none!important}
+.pbody{background:#F6F8F3!important}
+.pbody h1{font-family:"Fira Sans",system-ui,sans-serif;font-weight:900!important;font-size:28px!important}
+.pp b{font-family:"Fira Sans",system-ui,sans-serif;font-weight:900;font-size:38px!important;color:#0B6E38}
+.pp .off{background:#E3F4EA!important;color:#0B6E38!important;border-radius:14px!important}
+.pbody h3{font-family:"Fira Sans",system-ui,sans-serif;font-weight:800}
+/* ---- Figma: bottom action bars (cart, product, checkout) ---- */
+.cta,.pbar{background:#fff!important;box-shadow:0 -6px 20px rgba(0,0,0,.1)!important;border-radius:0!important;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px))!important}
+.cta button,.pbar .dark{background:#0F8A43!important;color:#fff!important;border-radius:16px!important;box-shadow:none!important;font-family:"Fira Sans",system-ui,sans-serif;font-weight:700!important;padding:16px!important}
+/* ---- Figma: cart rows and bill ---- */
+.ci{border:0!important;border-radius:20px!important;box-shadow:0 4px 12px rgba(11,110,56,.1)!important}
+.ci .st,.bx .st{border-radius:14px!important;background:#0F8A43!important;border:0!important}
+.ci .st button,.bx .st button{background:transparent!important;color:#fff!important}
+.ci .st .wl,.bx .st .wl{color:#fff!important}
+.pc.sc>.nm{min-height:0!important;flex:none!important;margin-bottom:0!important}
+.pc.sc>.mu{margin-top:2px!important}
+#cl .ci .st{background:#0F8A43!important;border-radius:14px!important}
+#cl .ci .st button,#cl .ci .st .wl{background:transparent!important;color:#fff!important}
+.bx{border-radius:22px!important}
+</style>
+<style id="nycss">
+.nyx{position:relative;margin:0 -16px 6px;padding:18px 0 18px;color:#fff;overflow:hidden;border-radius:0 0 34px 34px;background:radial-gradient(circle at 50% 0%,#6a1fa3 0%,#3d0f66 50%,#1f0638 100%)}
+.nyx .nyf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nyx .fw{position:absolute;width:0;height:0;animation:nyfw 3.3s ease-out infinite}
+.nyx .fw i{position:absolute;left:-1.5px;top:0;width:3px;height:14px;border-radius:3px;background:var(--c);transform:rotate(var(--a)) translateY(0);box-shadow:0 0 8px var(--c)}
+@keyframes nyfw{0%{opacity:0;transform:scale(.1)}8%{opacity:1}55%{opacity:1;transform:scale(1.9)}100%{opacity:0;transform:scale(2.4)}}
+.nyx .cf{position:absolute;top:-14px;width:7px;height:12px;border-radius:2px;opacity:.9;animation:nycf linear infinite}
+@keyframes nycf{to{transform:translateY(420px) translateX(26px) rotate(540deg)}}
+.nyx .nyh{position:relative;z-index:1;text-align:center;padding:0 16px}
+.nyx .nyh small{display:block;font-size:12px;font-weight:800;letter-spacing:3px;color:#FFD76A;animation:nytw 2.4s ease-in-out infinite}
+@keyframes nytw{50%{opacity:.55;letter-spacing:4px}}
+.nyx .nyb{font-family:"Fira Sans",system-ui,sans-serif;font-weight:300;font-size:44px;line-height:1.05;margin:6px 0 10px;letter-spacing:.5px;background:linear-gradient(100deg,#fff 20%,#FFE9A8 38%,#fff 52%,#fff 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:nysh 3.6s linear infinite}
+.nyx .nyb b{font-weight:900}
+@keyframes nysh{from{background-position:120% 0}to{background-position:-120% 0}}
+.nyx .nyd{display:inline-block;position:relative;overflow:hidden;padding:6px 26px;font-weight:900;font-size:14px;letter-spacing:1px;color:#4a1170;background:linear-gradient(#FFE08A,#F5B800);border-radius:6px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.nyx .nyd::after{content:"";position:absolute;top:0;bottom:0;width:40px;background:rgba(255,255,255,.55);transform:translateX(-80px) skewX(-20deg);animation:nyshine 3.2s ease-in-out infinite}
+@keyframes nyshine{0%{transform:translateX(-80px) skewX(-20deg)}55%,100%{transform:translateX(280px) skewX(-20deg)}}
+.nyx .nyc{margin-top:10px;font-weight:700;font-size:13px;color:#E8D3FF}.nyx .nyc b{color:#FFD76A;font-variant-numeric:tabular-nums;font-size:15px}
+.nyx .nyt{position:relative;z-index:1;display:flex;gap:10px;overflow-x:auto;padding:16px 16px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.nyx .nyt::-webkit-scrollbar{display:none}
+.nyx .nyt div{flex:0 0 150px;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(170deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.22);padding:12px 8px 0;text-align:center;cursor:pointer;animation:nyin .6s cubic-bezier(.2,.8,.2,1) both}
+.nyx .nyt div:nth-child(2){animation-delay:.1s}.nyx .nyt div:nth-child(3){animation-delay:.2s}.nyx .nyt div:nth-child(4){animation-delay:.3s}.nyx .nyt div:nth-child(5){animation-delay:.4s}
+@keyframes nyin{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.nyx .nyt b{display:block;font-size:14px;font-weight:600;line-height:1.2;min-height:34px}
+.nyx .nyt span{display:block;font-size:54px;line-height:1;margin:6px 0 8px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.4));animation:nyfl 3s ease-in-out infinite}
+.nyx .nyt div:nth-child(2) span{animation-delay:.5s}.nyx .nyt div:nth-child(3) span{animation-delay:1s}.nyx .nyt div:nth-child(4) span{animation-delay:1.5s}
+@keyframes nyfl{50%{transform:translateY(-7px) rotate(4deg)}}
+.nyx .nyt em{display:block;margin:0 -8px;padding:7px 4px;font-style:normal;font-weight:900;font-size:12px;letter-spacing:.3px;color:#4a1170;background:linear-gradient(#FFE08A,#F5B800)}
+.nyx .nyt div::after{content:"";position:absolute;top:0;bottom:0;width:34px;background:rgba(255,255,255,.28);transform:translateX(-80px) skewX(-20deg);animation:nyshine 4.2s ease-in-out infinite}
+.nyp h2{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 12px;font-size:15px;letter-spacing:2px;font-weight:800;color:#3d0f66;font-family:"Fira Sans",system-ui,sans-serif}
+.nyp h2::before,.nyp h2::after{content:"";flex:1;max-width:70px;border-top:1.5px solid #cdb4e6}
+.nyp .hs{padding-bottom:10px}.nyp .hs .pc{flex:0 0 172px}
+body.nyon .yh,body.nyon .yh::before{background:linear-gradient(160deg,#5b1a8f,#2a0b4a)!important}
+body.nyon .yh .hg small{color:#F5D77A!important}
+body.nyon .yh .chs button.on{background:#EFE3FA!important;color:#4a1170!important}
+</style>
+<script id="nyjs">
+(function(){
+function E(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var MO=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function dl(s,def){if(!s)return def;var p=s.split("-");return p.length===3?(+p[2])+" "+MO[+p[1]-1]:def}
+function pad(n){return(n<10?"0":"")+n}
+function nyT(){var n=new Date(),y=n.getFullYear()+(n.getMonth()===11?1:0);return new Date(y+"-01-01T00:00:00").getTime()}
+var DEF="Party snacks|\uD83C\uDF7F|UP TO 60% OFF\nDrinks & juices|\uD83E\uDD64|UP TO 50% OFF\nSweets & cakes|\uD83C\uDF70|UP TO 40% OFF\nFresh fruits|\uD83C\uDF47|UP TO 30% OFF";
+function fx(){var h="",cl=["#FFD76A","#FF7AC6","#7CE7FF"],pos=[[16,34],[80,26],[50,58]],k,i;
+for(k=0;k<3;k++){var sp="";for(i=0;i<14;i++)sp+='<i style="--a:'+Math.round(i*360/14)+'deg;--c:'+cl[k]+'"></i>';h+='<span class="fw" style="left:'+pos[k][0]+'%;top:'+pos[k][1]+'%;animation-delay:'+(k*1.1)+'s">'+sp+'</span>'}
+var cc=["#FFD76A","#FF7AC6","#7CE7FF","#fff","#B58CFF"];for(i=0;i<22;i++)h+='<span class="cf" style="left:'+(i*4.5+Math.random()*3)+'%;background:'+cc[i%5]+';animation-duration:'+(5+i%5*1.3)+'s;animation-delay:-'+(i*.7)+'s"></span>';return h}
+function hero(f){var t1=(f.t1||"UP TO 70% OFF"),tl=(f.tiles||DEF).split("\n").map(function(l){return l.split("|")}).filter(function(a){return a[0]}).slice(0,8);
+var big=E(t1).replace(/(\d+%)/,"<b>$1</b>");
+return'<div class="hb"><div class="nyx"><div class="nyf">'+fx()+'</div><div class="nyh"><small>\u2728 HAPPY NEW YEAR \u2728</small><div class="nyb">'+big+'</div><div class="nyd">'+dl(f.from,"31 DEC")+' \u2013 '+dl(f.to,"2 JAN")+'</div><div class="nyc">\uD83C\uDF86 New Year in <b id="nycd">--:--:--</b></div></div><div class="nyt">'+
+tl.map(function(a){return'<div data-c="All"><b>'+E(a[0])+'</b><span>'+E(a[1]||"\uD83C\uDF81")+'</span><em>'+E(a[2]||"")+'</em></div>'}).join("")+'</div></div></div>'}
+function strip(){try{var it=(window.__items&&__items()||[]).filter(function(i){return i.inStock!==false&&i.mrp>i.price&&(window.__aok?__aok(i):true)}).sort(function(a,b){return(1-b.price/b.mrp)-(1-a.price/a.mrp)}).slice(0,8);if(!it.length||!window.__card)return"";return'<div class="hb nyp"><h2>PRICE DROP DEALS</h2><div class="hs">'+it.map(window.__card).join("")+'</div></div>'}catch(e){return""}}
+setInterval(function(){var e=document.getElementById("nycd");if(!e)return;var d=nyT()-Date.now();if(d<=0){e.textContent="Happy New Year!";return}var dd=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);e.textContent=(dd?dd+"d ":"")+pad(h)+":"+pad(m)+":"+pad(s)},1000);
+function wrap(){var o=window.festH;if(typeof o!=="function"||o.__n)return;window.festH=function(){try{var f=(typeof HOME!=="undefined"&&HOME)?HOME.fest:null;document.body.classList.remove("nyon");if(f&&f.on&&f.theme==="newyear"){var n=Date.now();var ok=!(f.from&&n<new Date(f.from+"T00:00:00").getTime())&&!(f.to&&n>new Date(f.to+"T23:59:59").getTime());if(ok){document.body.classList.add("nyon");var all=o.apply(this,arguments),i=all.indexOf('<div class="hb"><div class="bst">');return hero(f)+strip()+(i>=0?all.slice(i):"")}}}catch(e){}return o.apply(this,arguments)};window.festH.__n=1}
+wrap();setTimeout(wrap,500);setTimeout(wrap,2000);
+})()
+</script>
+<style id="ancss">
+@keyframes anin{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+.pc.anew{animation:anin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--ad,0s)}
+.pc .off{position:relative;overflow:hidden}
+.pc .off::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:rgba(255,255,255,.55);transform:translateX(-30px) skewX(-20deg);animation:anshine 3.6s ease-in-out infinite}
+@keyframes anshine{0%{transform:translateX(-30px) skewX(-20deg)}45%,100%{transform:translateX(120px) skewX(-20deg)}}
+.pc .add,.pc .st button,.pbar .dark,.cta button{transition:transform .12s ease}
+.pc .add:active,.pc .st button:active,.pbar .dark:active,.cta button:active{transform:scale(.92)}
+@keyframes anpop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.anpop{animation:anpop .35s ease}
+.anfly{position:fixed;z-index:9999;pointer-events:none;line-height:1;will-change:transform,opacity}
+@keyframes anbeat{0%,100%{box-shadow:0 0 0 0 rgba(15,138,67,.45)}60%{box-shadow:0 0 0 9px rgba(15,138,67,0)}}
+.pc.sc>.add:not([data-pv]){animation:anbeat 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.pc.anew,.pc .off::after,.pc.sc>.add{animation:none!important}}
+</style>
+<script id="anjs">
+(function(){
+var seen={},cnt=0;
+function mark(root){try{var l=root.querySelectorAll?root.querySelectorAll(".pc"):[];if(root.classList&&root.classList.contains("pc"))l=[root];for(var i=0;i<l.length;i++){var c=l[i],pv=c.querySelector("[data-pv]"),id=pv&&pv.getAttribute("data-pv");if(!id||c.classList.contains("anew")||c.__an)continue;c.__an=1;var k=id+"|"+(c.closest("[data-v]")?c.closest("[data-v]").getAttribute("data-v"):"h");if(seen[k])continue;seen[k]=1;c.style.setProperty("--ad",Math.min(cnt++%8,7)*.06+"s");c.classList.add("anew")}}catch(e){}}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++)if(a[j].nodeType===1)mark(a[j])}}).observe(document.body,{childList:true,subtree:true});
+setInterval(function(){cnt=0},900);
+/* fly to cart */
+document.addEventListener("click",function(e){try{var b=e.target.closest&&e.target.closest("button[data-a]");if(!b)return;var c=b.closest(".pc,.pdv,#pdv");var im=c&&c.querySelector(".pi .em,.pi img,.pgi .em,.pgi img,.em");if(!im&&document.getElementById("pdv"))im=document.querySelector("#pdv .pgi .em,#pdv .pgi img");
+if(!im||!im.getBoundingClientRect)return;var r=im.getBoundingClientRect();if(r.width<10)return;var f=document.createElement("div");f.className="anfly";
+if(im.tagName==="IMG"){f.style.cssText+="width:56px;height:56px;background:url('"+im.src+"') center/contain no-repeat"}else{f.textContent=im.textContent;f.style.fontSize="46px"}
+var sx=r.left+r.width/2-28,sy=r.top+r.height/2-28;f.style.left=sx+"px";f.style.top=sy+"px";document.body.appendChild(f);
+var tx=window.innerWidth/2-28,ty=window.innerHeight-70;var an=f.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+(tx-sx)*.6+"px,"+((ty-sy)*.35-60)+"px) scale(.8)",opacity:1,offset:.45},{transform:"translate("+(tx-sx)+"px,"+(ty-sy)+"px) scale(.25)",opacity:.15}],{duration:650,easing:"cubic-bezier(.4,0,.6,1)"});
+an.onfinish=function(){f.remove();var t=document.querySelector(".pbar .dark,.pbar,.fab2");if(t){t.classList.remove("anpop");void t.offsetWidth;t.classList.add("anpop")}}}catch(x){}},true);
+})()
+</script>
 </body></html>
