@@ -1292,7 +1292,5 @@ input,select,textarea{font-size:max(16px,1em)!important}
 </style>
 <script id="stabjs">(function(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(function(){})}catch(e){}
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
-document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))e.preventDefault();l=n},{passive:false});
 document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="rotm";d.innerHTML="<b>\uD83D\uDCF1</b>Please rotate your phone<br>to portrait";document.body.appendChild(d)})})();</script>
 </body></html>

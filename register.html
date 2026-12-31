@@ -63,7 +63,7 @@ btn.disabled=true;ms("Submitting\u2026 please wait",1);d.email=em.toLowerCase();
 var auth=U?Promise.resolve(U):A.createUserWithEmailAndPassword(em,pw).then(function(c){return c.user}).catch(function(e){if(e.code==="auth/email-already-in-use")return A.signInWithEmailAndPassword(em,pw).then(function(c){return c.user});throw e});
 auth.then(function(u){var ks=Object.keys(F).filter(function(k){return $(F[k])&&$(F[k]).files[0]});return Promise.all(ks.map(function(k){return up($(F[k]).files[0]).then(function(url){d[k]=url})})).then(function(){d.createdAt=firebase.firestore.FieldValue.serverTimestamp();d.reason="";return db.doc("partners/"+u.uid).set(d)})}).then(function(){U=A.currentUser;DOC=d;status(d)}).catch(function(e){btn.disabled=false;ms(e&&e.code==="auth/wrong-password"?"That email already has an account. Password is wrong.":e&&e.code==="permission-denied"?"Could not save. Please try again later.":(e&&e.code==="auth/weak-password"?"Password is too weak.":"Could not submit. Please try again."))})}
 </script><style id="stab">
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+html,body{overflow-x:hidden!important;max-width:100%;position:relative}html{overflow-x:clip!important}body{overflow-x:clip!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-size:max(16px,1em)!important}
 #rotm{display:none}
@@ -71,7 +71,5 @@ input,select,textarea{font-size:max(16px,1em)!important}
 </style>
 <script id="stabjs">(function(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(function(){})}catch(e){}
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
-document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-var l=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-l<300&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))e.preventDefault();l=n},{passive:false});
 document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.id="rotm";d.innerHTML="<b>\uD83D\uDCF1</b>Please rotate your phone<br>to portrait";document.body.appendChild(d)})})();</script>
 </body></html>
