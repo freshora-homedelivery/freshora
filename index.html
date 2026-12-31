@@ -2279,7 +2279,7 @@ an.onfinish=function(){f.remove();var t=document.querySelector(".pbar .dark,.pba
 .pfh .pfs{font-size:15px;opacity:.92;position:relative}
 .pfh .pfs2{font-size:13px;opacity:.75;margin-top:2px;position:relative}
 .pfh svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pfh .ed{position:absolute;right:18px;top:78px;width:42px;height:42px;border-radius:50%;background:#fff;color:#0B6E38;border:0;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.18);cursor:pointer;padding:0}
-.pfh .gl{margin-top:16px;background:#fff;color:#0B6E38;border:0;border-radius:12px;height:46px;padding:0 22px;font-weight:800;font-size:15px;cursor:pointer;position:relative}
+.pfh .pfgb{margin-top:16px;background:#fff;color:#0B6E38;border:0;border-radius:12px;height:46px;padding:0 22px;font-weight:800;font-size:15px;cursor:pointer;position:relative}
 .pfq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-26px 14px 14px;position:relative;z-index:2}
 .pfq a{background:#fff;border-radius:16px;padding:14px 4px 11px;text-align:center;text-decoration:none;color:#1c241c;font-weight:700;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .pfq i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#E3F4EA;color:#0B6E38;margin:0 auto 7px}
@@ -2288,7 +2288,7 @@ an.onfinish=function(){f.remove();var t=document.querySelector(".pbar .dark,.pba
 [data-v=profile] .prl .ml{padding:14px 14px!important;font-weight:600!important;font-size:15px!important;border-bottom:1px solid #f0f3f0!important}
 [data-v=profile] .prl .mi{background:none!important;color:#44504a;width:30px!important;height:30px!important;border-radius:0!important}
 .prl .ml::after{content:"";width:8px;height:8px;border-right:2px solid #b5bdb7;border-top:2px solid #b5bdb7;transform:rotate(45deg);font-size:0!important;margin-right:4px}
-.pfso{display:block;width:calc(100% - 28px);margin:6px 14px 0;height:50px;border-radius:14px;background:#fff;border:1.5px solid #f1c9c9;color:#d33;font-weight:800;font-size:15px;cursor:pointer}
+.pfh .gl2{display:block;margin-top:10px;background:none;border:0;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;padding:4px 0;cursor:pointer;position:relative}.pfso{display:block;width:calc(100% - 28px);margin:6px 14px 0;height:50px;border-radius:14px;background:#fff;border:1.5px solid #f1c9c9;color:#d33;font-weight:800;font-size:15px;cursor:pointer}
 .pfso[hidden]{display:none}
 .pfv{text-align:center;color:#9aa39a;font-size:12px;margin:14px 0 0}
 </style>
@@ -2319,23 +2319,23 @@ function render(){var a=g("au");if(!a)return;var u=window.user,nm="",ph=ls("ph")
  try{nm=(typeof uname==="function"&&uname())||ls("nm")}catch(e){nm=ls("nm")}
  var h='<div class="pfh"><div class="r1"><button class="bc" data-back aria-label="Back">'+sv("back")+'</button><a href="#policy-contact">'+sv("help").replace('<svg','<svg width="16" height="16"')+' Help</a></div>';
  if(u){h+='<h2>'+esc2(nm||"Welcome")+'</h2><div class="pfs">'+(ph?"+91 "+esc2(ph):"Add your phone number")+'</div><div class="pfs2">'+esc2(u.email||"")+'</div><button class="ed" data-dop="1" aria-label="Edit profile">'+sv("edit").replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"')+'</button>'}
- else h+='<h2>Hello! 👋</h2><div class="pfs">Log in to see your orders, wallet &amp; offers</div><button class="gl" id="pfgl">Login / Sign up</button>';
+ else h+='<h2>Hello! 👋</h2><div class="pfs">Log in to see your orders, wallet &amp; offers</div><button class="pfgb" data-au="google" id="pfgg">Continue with Google</button><button class="gl2" id="pfgl">Use email instead</button>';
  h+='</div><div class="pfq"><a href="#wallet"><i>'+sv("wallet")+'</i>Wallet</a><a href="#track"><i>'+sv("bag")+'</i>Orders</a><a href="#wish"><i>'+sv("heart")+'</i>Wishlist</a><a href="#offers"><i>'+sv("tag")+'</i>Offers</a></div>';
  a.innerHTML=h;
  var so=g("pfso");if(so)so.hidden=!u}
 function icons(){var M=[["Delivery address","pin"],["Wallet","wallet"],["My Orders","bag"],["Track","truck"],["Offers","tag"],["Help","help"],["Contact","phone"],["About","users"],["Terms","doc"],["Privacy","shield"],["Payment","card"],["Shipping","truck"],["Refund","undo"]];
- [].forEach.call(document.querySelectorAll("[data-v=profile] .prl .ml"),function(r){var m=r.querySelector(".mi");if(!m||m.__i)return;var t=r.textContent;for(var i=0;i<M.length;i++)if(t.indexOf(M[i][0])>-1){m.innerHTML=sv(M[i][1]);m.__i=1;break}})}
+ [].forEach.call(document.querySelectorAll("[data-v=profile] .prl .ml"),function(r){var m=r.querySelector(".mi");if(!m||m.querySelector("svg"))return;var t=r.textContent;for(var i=0;i<M.length;i++)if(t.indexOf(M[i][0])>-1){m.innerHTML=sv(M[i][1]);break}})}
 function extras(){var p=document.querySelector("[data-v=profile]");if(!p||g("pfso"))return;
  var b=document.createElement("button");b.className="pfso";b.id="pfso";b.setAttribute("data-au","out");b.textContent="Log out";p.appendChild(b);
  var v=document.createElement("p");v.className="pfv";v.textContent="App version 1.0.0";p.appendChild(v)}
 function all(){lgx();extras();render();icons()}
 document.addEventListener("click",function(e){if(e.target.closest("#pfgl")){var l=g("lg");if(l)l.hidden=false}},true);
 var _a=window.authUi;if(typeof _a==="function")window.authUi=function(){var r=_a.apply(this,arguments);all();return r};
-all();window.addEventListener("hashchange",function(){setTimeout(all,30)});window.addEventListener("load",function(){setTimeout(all,300)});setTimeout(all,1200);
+all();window.addEventListener("hashchange",function(){setTimeout(all,30)});window.addEventListener("load",function(){setTimeout(all,300)});setTimeout(all,1200);setInterval(icons,1500);
 })();
 </script>
 <style id="stab">
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+html,body{overflow-x:hidden!important;max-width:100%;position:relative}html{overflow-x:clip!important}body{overflow-x:clip!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-size:max(16px,1em)!important}
 #rotm{display:none}
