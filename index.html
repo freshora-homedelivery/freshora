@@ -2467,4 +2467,12 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
  if(qty[id]>0){delete qty[id]}else{Object.keys(qty).forEach(function(k){if(k.indexOf("o1_")===0)delete qty[k]});qty[id]=1;toast1("Added to your cart")}allS();store()},true);
 })();
 </script>
+<style id="cwfix">
+.cw{display:flex!important;gap:8px!important;align-items:flex-start!important;margin:0 -6px!important}
+.cw #cr{display:block!important;flex:0 0 78px!important;position:sticky;top:8px}
+.cw #chips{display:none!important}
+.cw #al{flex:1 1 0!important;min-width:0!important;padding-bottom:150px!important;gap:10px!important}
+#cr button.on{background:#E3F4EA!important;border-left-color:#0F8A43!important;color:#0B6E38!important}
+#cr button.on span{box-shadow:0 0 0 2px #0F8A43!important}
+</style>
 </body></html>
